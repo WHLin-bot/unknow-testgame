@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="zh-Hant" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RO Survivors · 角色與技能參數調整工具</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="app-icons/favicon-ro-64.png" />
+  <style>
+    :root {
+      --bg: #eef2f8;
+      --card: #ffffff;
+      --card-2: #f7f9fd;
+      --border: #c5d2e8;
+      --border-strong: #8ea8d4;
+      --text: #1f2b42;
+      --muted: #5d6f8e;
+      --accent: #386bc7;
+      --accent-dark: #254f9e;
+      --ok: #1f8a4c;
+      --ok-bg: #e8f7ee;
+      --warn: #b4690e;
+      --warn-bg: #fff5e6;
+      --mod: #c2410c;
+      --mod-bg: #fff2eb;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+      background: linear-gradient(180deg, #dce5f5 0%, var(--bg) 160px);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 4px 18px rgba(30, 50, 90, 0.08);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #203763;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+    }
+    .status-pill.online { background: var(--ok-bg); color: var(--ok); border-color: #9ae0b6; }
+    .status-pill.offline { background: var(--warn-bg); color: var(--warn); border-color: #f4cb8e; }
+    .search-box {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      min-width: 220px;
+      color: var(--text);
+      background: #fff;
+    }
+    .search-box:focus { outline: none; border-color: var(--accent); }
+    .btn {
+      cursor: pointer;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform .06s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover { background: #eef3fc; border-color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary {
+      background: linear-gradient(180deg, #27a35c 0%, #1d8047 100%);
+      color: #fff;
+      border-color: #166a39;
+      padding: 8px 18px;
+      font-size: 14px;
+      box-shadow: 0 2px 8px rgba(31, 138, 76, 0.25);
+    }
+    .btn.primary:hover { filter: brightness(1.06); background: linear-gradient(180deg, #2bb365 0%, #208c4e 100%); }
+    .btn.primary:disabled { opacity: 0.6; cursor: wait; }
+    .btn.danger { color: var(--danger); border-color: #eab5b5; }
+    .btn.danger:hover { background: #fef2f2; border-color: var(--danger); }
+    .btn.small { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+    .summary-bar {
+      max-width: 1440px;
+      margin: 6px auto 0;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #1b2840;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(10, 20, 40, 0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.ok { background: #14532d; border: 1px solid #4ade80; }
+    .toast.err { background: #7f1d1d; border: 1px solid #f87171; }
+
+    .layout {
+      max-width: 1440px;
+      margin: 14px auto 40px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .sidebar {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      position: sticky;
+      top: 96px;
+      max-height: calc(100vh - 114px);
+      overflow-y: auto;
+    }
+    @media (max-width: 920px) {
+      .sidebar { position: static; max-height: none; }
+    }
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      padding: 8px 8px 4px;
+      text-transform: uppercase;
+    }
+    .nav-item {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .nav-item:hover { background: var(--card-2); }
+    .nav-item.active {
+      background: #e5eefc;
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+    .nav-sub { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #475569;
+      flex-shrink: 0;
+    }
+    .badge.mod { background: var(--mod-bg); color: var(--mod); border: 1px solid #f5bba0; }
+
+    .main-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .panel-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(30, 50, 90, 0.04);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e6ecf5;
+    }
+    .panel-header h2 { margin: 0; font-size: 17px; color: #1d325c; }
+    .panel-desc { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .job-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .stat-control {
+      background: var(--card-2);
+      border: 1px solid #dce5f4;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat-control.modified { background: var(--mod-bg); border-color: #f3b192; }
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .stat-orig { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-row input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .ctrl-row input[type="number"] {
+      width: 78px;
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+      color: var(--text);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .chip-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .chip-toggle.on { background: #e5eefc; border-color: var(--accent); color: var(--accent-dark); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(410px, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+    .skill-card {
+      background: var(--card-2);
+      border: 1.5px solid #dce5f4;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .skill-card.modified {
+      background: #fff9f5;
+      border-color: #ef9c73;
+      box-shadow: 0 2px 10px rgba(194, 65, 12, 0.08);
+    }
+    .skill-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .skill-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #dfe7f5;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      flex-shrink: 0;
+      image-rendering: pixelated;
+    }
+    .skill-title-wrap { flex: 1; min-width: 0; }
+    .skill-title {
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .tag.passive { background: #ede9fe; color: #6d28d9; }
+    .tag.basic { background: #fef3c7; color: #92400e; }
+    .tag.id { font-family: monospace; background: #eef2f7; color: #64748b; }
+    .skill-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+    .skill-base-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 11.5px;
+      background: #fff;
+      border: 1px solid #e4ebf6;
+      border-radius: 6px;
+      padding: 5px 8px;
+      color: #364b73;
+    }
+    .skill-base-preview b.changed { color: var(--mod); }
+
+    .param-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .param-row {
+      display: grid;
+      grid-template-columns: 116px 1fr 70px 30px;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .param-label { font-weight: 700; color: #314468; }
+    .param-unit { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .param-row input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .param-row input[type="number"] {
+      width: 100%;
+      padding: 3px 5px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+    }
+    .param-row.is-mod .param-label { color: var(--mod); }
+    .param-row.is-mod input[type="number"] { border-color: #ef9c73; background: #fff7f2; color: var(--mod); }
+
+    .overview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .overview-table th, .overview-table td {
+      padding: 8px 8px;
+      border-bottom: 1px solid #e6ecf5;
+      text-align: left;
+    }
+    .overview-table th { background: var(--card-2); color: var(--muted); font-weight: 800; }
+    .overview-table tr:hover td { background: #f3f7fe; }
+    .overview-table input[type="number"] {
+      width: 74px;
+      padding: 3px 6px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-weight: 700;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>⚖️ RO Survivors · 角色與技能參數調整工具</h1>
+        <span id="server-status" class="status-pill offline">偵測伺服器中…</span>
+      </div>
+      <input id="search-input" class="search-box" type="search" placeholder="搜尋職業或技能名稱 / ID…" />
+      <button id="btn-export" class="btn" title="匯出目前設定為 JSON 檔">匯出 JSON</button>
+      <label class="btn" style="margin:0">
+        匯入 JSON
+        <input id="file-import" type="file" accept="application/json,.json" hidden />
+      </label>
+      <button id="btn-reset-all" class="btn danger">↺ 全部恢復預設</button>
+      <a class="btn" href="./" target="_blank" rel="noopener">🎮 打開遊戲</a>
+      <button id="btn-save-ok" class="btn primary">✓ OK（覆蓋主檔案）</button>
+    </div>
+    <div class="summary-bar">
+      <span id="summary-text">載入中…</span>
+      <span>提示：按下 <b>OK（覆蓋主檔案）</b> 會直接修改 <code>build/soul_linker-JI7_ZzFw.js</code> 並更新快取版號；推送到 GitHub 後也會永久帶著你的設定！</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <section class="main-panel" id="main-panel"></section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import {
+      J as JOBS_FIRST,
+      c as JOBS_SECOND,
+      g as SKILLS,
+      f as FIRST_SKILLS_MAP,
+      L as SECOND_SKILLS_MAP,
+      bF as jobChain,
+      RO_BALANCE_CFG,
+      RO_ORIG_JOBS,
+      RO_SKILL_META,
+      applyRoBalance
+    } from "./build/soul_linker-JI7_ZzFw.js";
+
+    const JOB_ZH = {
+      swordsman: "劍士", knight: "騎士", crusader: "十字軍",
+      mage: "法師", wizard: "巫師", sage: "賢者",
+      archer: "弓箭手", hunter: "獵人", bard: "吟遊詩人/舞孃",
+      acolyte: "服事", priest: "祭司", monk: "武僧",
+      thief: "盜賊", assassin: "刺客", rogue: "流氓",
+      merchant: "商人", blacksmith: "鐵匠", alchemist: "煉金術師",
+      taekwon: "跆拳少年", star_gladiator: "拳聖", soul_linker: "靈魂連結者",
+      ninja: "忍者", gunslinger: "神槍手"
+    };
+
+    const TYPE_ZH = {
+      single: "單體", multi: "多目標", projectile: "投射物",
+      aoe: "範圍傷害", control: "控制", zone: "地面區域",
+      orbit: "環繞", buff: "增益 Buff"
+    };
+
+    const DEFAULT_GLOBAL = {
+      dmgMult: 1, cdMult: 1, areaMult: 1, castMult: 1, durMult: 1, hpMult: 1, speedMult: 1
+    };
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function normalizeCfg(raw) {
+      const cfg = { global: { ...DEFAULT_GLOBAL }, jobs: {}, skills: {} };
+      if (raw && typeof raw === "object") {
+        if (raw.global && typeof raw.global === "object") {
+          for (const k of Object.keys(DEFAULT_GLOBAL)) {
+            const v = Number(raw.global[k]);
+            if (Number.isFinite(v)) cfg.global[k] = v;
+          }
+        }
+        if (raw.jobs && typeof raw.jobs === "object") cfg.jobs = deepClone(raw.jobs);
+        if (raw.skills && typeof raw.skills === "object") cfg.skills = deepClone(raw.skills);
+      }
+      return cfg;
+    }
+
+    let draft = normalizeCfg(RO_BALANCE_CFG);
+    let savedSnapshot = JSON.stringify(draft);
+    let serverOnline = false;
+    let activeTab = "global";
+    let onlyModified = false;
+    let searchQuery = "";
+
+    const ALL_JOBS = [...JOBS_FIRST, ...JOBS_SECOND];
+    const ALL_SKILL_IDS = Object.keys(RO_SKILL_META);
+
+    // 整理每個職業對應的技能清單（主動＋學習技＋被動/普攻）
+    const JOB_SKILLS = {};
+    const SKILL_TO_JOBS = {};
+    for (const id of ALL_SKILL_IDS) SKILL_TO_JOBS[id] = [];
+
+    for (const j of ALL_JOBS) {
+      const ids = [];
+      const add = (sid) => {
+        if (sid && RO_SKILL_META[sid] && !ids.includes(sid)) {
+          ids.push(sid);
+          if (!SKILL_TO_JOBS[sid].includes(j.id)) SKILL_TO_JOBS[sid].push(j.id);
+        }
+      };
+      add(j.start);
+      for (const sid of (FIRST_SKILLS_MAP[j.id] || [])) add(sid);
+      for (const sid of (SECOND_SKILLS_MAP[j.id] || [])) add(sid);
+      if (j.base) {
+        for (const sid of (FIRST_SKILLS_MAP[j.base] || [])) add(sid);
+      }
+      JOB_SKILLS[j.id] = ids;
+    }
+
+    const BASIC_SKILL_IDS = ALL_SKILL_IDS.filter(id => RO_SKILL_META[id].isBasic);
+    const PASSIVE_SKILL_IDS = ALL_SKILL_IDS.filter(id => RO_SKILL_META[id].kind === "passive");
+
+    // 工具函式
+    const $ = (id) => document.getElementById(id);
+    function showToast(msg, kind = "ok") {
+      const t = $("toast");
+      t.textContent = msg;
+      t.className = `toast show ${kind}`;
+      clearTimeout(showToast._tid);
+      showToast._tid = setTimeout(() => { t.className = "toast"; }, 3600);
+    }
+
+    async function checkServer() {
+      const pill = $("server-status");
+      try {
+        const res = await fetch("/__offline__/health", { cache: "no-store" });
+        const txt = await res.text();
+        if (res.ok && txt.startsWith("ro-survivors-offline-v1:")) {
+          serverOnline = true;
+          pill.textContent = "🟢 本機伺服器已連線（按 OK 直接覆蓋主檔案）";
+          pill.className = "status-pill online";
+          return;
+        }
+      } catch {}
+      serverOnline = false;
+      pill.textContent = "🟡 靜態模式（無寫檔伺服器，請改用 serve_local.py 啟動後覆蓋）";
+      pill.className = "status-pill offline";
+    }
+
+    function getSkillDraft(id) {
+      return draft.skills[id] || {};
+    }
+
+    function setSkillParam(id, field, value) {
+      const cur = { ...(draft.skills[id] || {}) };
+      if (field === "countAdd") {
+        const v = Math.round(Number(value) || 0);
+        if (v === 0) delete cur.countAdd;
+        else cur.countAdd = Math.max(-10, Math.min(50, v));
+      } else {
+        const v = Math.round((Number(value) || 0) * 10000) / 10000;
+        if (Math.abs(v - 1) < 1e-4) delete cur[field];
+        else cur[field] = v;
+      }
+      if (Object.keys(cur).length === 0) delete draft.skills[id];
+      else draft.skills[id] = cur;
+      updateSummaryAndBadges();
+    }
+
+    function setJobParam(jobId, field, value) {
+      const orig = RO_ORIG_JOBS[jobId];
+      if (!orig) return;
+      const cur = { ...(draft.jobs[jobId] || {}) };
+      const num = Number(value);
+      if (!Number.isFinite(num) || Math.abs(num - orig[field]) < 1e-6) {
+        delete cur[field];
+      } else {
+        cur[field] = field === "armor" ? Math.round(num * 100) / 100 : Math.round(num);
+      }
+      if (Object.keys(cur).length === 0) delete draft.jobs[jobId];
+      else draft.jobs[jobId] = cur;
+      updateSummaryAndBadges();
+    }
+
+    function countGlobalMods() {
+      return Object.keys(DEFAULT_GLOBAL).filter(k => Math.abs((draft.global[k] ?? 1) - 1) > 1e-4).length;
+    }
+
+    function countJobMods() {
+      return Object.keys(draft.jobs).length;
+    }
+
+    function countSkillMods() {
+      return Object.keys(draft.skills).length;
+    }
+
+    function isSkillModified(id) {
+      return !!draft.skills[id] && Object.keys(draft.skills[id]).length > 0;
+    }
+
+    function isJobModified(id) {
+      return !!draft.jobs[id] && Object.keys(draft.jobs[id]).length > 0;
+    }
+
+    function updateSummaryAndBadges() {
+      const dirty = JSON.stringify(draft) !== savedSnapshot;
+      const gMods = countGlobalMods();
+      const jMods = countJobMods();
+      const sMods = countSkillMods();
+      $("summary-text").innerHTML = `已套用自訂：全域 <b>${gMods}</b> 項、職業 <b>${jMods}</b> 個、技能 <b>${sMods}</b> 個` +
+        (dirty ? ` · <span style="color:#c2410c;font-weight:800">有尚未按 OK 儲存的變更！</span>` : ` · <span style="color:#1f8a4c;font-weight:700">與主檔案同步</span>`);
+
+      // 更新左側 badge 而不整頁重繪打斷輸入焦點
+      document.querySelectorAll("[data-nav-badge]").forEach(el => {
+        const key = el.dataset.navBadge;
+        let cnt = 0;
+        if (key === "global") cnt = gMods;
+        else if (key === "jobs_overview") cnt = jMods;
+        else if (key === "basics") cnt = BASIC_SKILL_IDS.filter(isSkillModified).length;
+        else if (key === "passives") cnt = PASSIVE_SKILL_IDS.filter(isSkillModified).length;
+        else if (key === "all_skills") cnt = sMods;
+        else if (JOB_SKILLS[key]) {
+          cnt = (isJobModified(key) ? 1 : 0) + JOB_SKILLS[key].filter(isSkillModified).length;
+        }
+        el.textContent = cnt > 0 ? String(cnt) : "";
+        el.className = cnt > 0 ? "badge mod" : "badge";
+        el.style.display = cnt > 0 ? "inline-block" : "none";
+      });
+    }
+
+    function renderSidebar() {
+      const sb = $("sidebar");
+      const navBtn = (key, title, sub = "") => `
+        <button class="nav-item ${activeTab === key ? "active" : ""}" data-tab="${key}">
+          <span>${title}${sub ? `<br><span class="nav-sub">${sub}</span>` : ""}</span>
+          <span class="badge" data-nav-badge="${key}" style="display:none"></span>
+        </button>`;
+
+      let html = `
+        <div class="nav-group-title">總覽與通用設定</div>
+        ${navBtn("global", "🌐 全域倍率調整", "影響全部職業與技能")}
+        ${navBtn("jobs_overview", "📊 全部職業數值總覽", `共 ${ALL_JOBS.length} 個職業`)}
+        ${navBtn("basics", "⚔️ 武器普通攻擊", `${BASIC_SKILL_IDS.length} 種武器普攻`)}
+        ${navBtn("passives", "🛡️ 被動技能列表", `${PASSIVE_SKILL_IDS.length} 個被動技`)}
+        ${navBtn("all_skills", "📚 全部技能一覽", `共 ${ALL_SKILL_IDS.length} 個技能`)}
+        <div class="nav-group-title">一轉與擴充職業 (${JOBS_FIRST.length})</div>
+      `;
+      for (const j of JOBS_FIRST) {
+        html += navBtn(j.id, `${JOB_ZH[j.id] || j.name}`, `${j.name} · ${JOB_SKILLS[j.id].length} 技`);
+      }
+      html += `<div class="nav-group-title">二轉進階職業 (${JOBS_SECOND.length})</div>`;
+      for (const j of JOBS_SECOND) {
+        const baseName = j.base ? (JOB_ZH[j.base] || j.base) : "";
+        html += navBtn(j.id, `${JOB_ZH[j.id] || j.name}`, `${j.name}（${baseName}進階）`);
+      }
+      sb.innerHTML = html;
+      sb.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.onclick = () => {
+          activeTab = btn.dataset.tab;
+          renderSidebar();
+          renderMain();
+        };
+      });
+      updateSummaryAndBadges();
+    }
+
+    function matchesSearch(skillId) {
+      if (onlyModified && !isSkillModified(skillId)) return false;
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return true;
+      const m = RO_SKILL_META[skillId];
+      const jobsStr = (SKILL_TO_JOBS[skillId] || []).map(jid => `${jid} ${JOB_ZH[jid] || ""}`).join(" ").toLowerCase();
+      return (
+        skillId.toLowerCase().includes(q) ||
+        (m.name || "").toLowerCase().includes(q) ||
+        (m.desc1 || "").toLowerCase().includes(q) ||
+        jobsStr.includes(q)
+      );
+    }
+
+    function makeSkillCardHtml(id) {
+      const m = RO_SKILL_META[id];
+      const ov = getSkillDraft(id);
+      const isMod = isSkillModified(id);
+      const isPassive = m.kind === "passive";
+      const g = draft.global;
+
+      const dmgPct = Math.round(((ov.dmgMult ?? 1)) * 100);
+      const cdPct = Math.round(((ov.cdMult ?? 1)) * 100);
+      const areaPct = Math.round(((ov.areaMult ?? 1)) * 100);
+      const castPct = Math.round(((ov.castMult ?? 1)) * 100);
+      const durPct = Math.round(((ov.durMult ?? 1)) * 100);
+      const countAdd = ov.countAdd ?? 0;
+
+      const totalDmgMult = (g.dmgMult ?? 1) * (ov.dmgMult ?? 1);
+      const totalCdMult = (g.cdMult ?? 1) * (ov.cdMult ?? 1);
+      const totalAreaMult = (g.areaMult ?? 1) * (ov.areaMult ?? 1);
+
+      const previewParts = [];
+      if (m.baseDmg1 !== null) {
+        const dNew = Math.round(m.baseDmg1 * totalDmgMult * 10) / 10;
+        const diff = Math.abs(totalDmgMult - 1) > 1e-4;
+        previewParts.push(`Lv1 威力基準: <b class="${diff ? "changed" : ""}">${m.baseDmg1}${diff ? ` → ${dNew}` : ""}</b>`);
+      }
+      if (m.baseCd !== null) {
+        const cNew = Math.max(0.05, Math.round(m.baseCd * totalCdMult * 100) / 100);
+        const diff = Math.abs(totalCdMult - 1) > 1e-4;
+        previewParts.push(`基礎冷卻: <b class="${diff ? "changed" : ""}">${m.baseCd}s${diff ? ` → ${cNew}s` : ""}</b>`);
+      }
+      if (m.baseRange1 !== null) {
+        const rNew = Math.round(m.baseRange1 * totalAreaMult);
+        const diff = Math.abs(totalAreaMult - 1) > 1e-4;
+        previewParts.push(`基礎範圍/距: <b class="${diff ? "changed" : ""}">${m.baseRange1}${diff ? ` → ${rNew}` : ""}</b>`);
+      }
+      if (m.baseCount1 !== null) {
+        const kNew = m.baseCount1 + countAdd;
+        const diff = countAdd !== 0;
+        previewParts.push(`基礎次數/數: <b class="${diff ? "changed" : ""}">${m.baseCount1}${diff ? ` → ${kNew}` : ""}</b>`);
+      }
+      if (m.baseCast > 0) {
+        const ctNew = Math.round(m.baseCast * (g.castMult ?? 1) * (ov.castMult ?? 1) * 100) / 100;
+        previewParts.push(`詠唱: <b>${m.baseCast}s → ${ctNew}s</b>`);
+      }
+
+      const iconSrc = m.icon ? `assets/icons/${m.icon}.png` : "assets/icons/sm_sword.png";
+
+      const paramRow = (field, label, val, min, max, step, unit, isDefault) => `
+        <div class="param-row ${isDefault ? "" : "is-mod"}">
+          <span class="param-label">${label}</span>
+          <input type="range" min="${min}" max="${max}" step="${step}" value="${Math.min(max, Math.max(min, val))}" data-sk-range="${id}:${field}">
+          <input type="number" min="${min}" max="${field === "countAdd" ? 50 : 10000}" step="${step}" value="${val}" data-sk-num="${id}:${field}">
+          <span class="param-unit">${unit}</span>
+        </div>`;
+
+      return `
+        <div class="skill-card ${isMod ? "modified" : ""}" data-skill-card="${id}">
+          <div class="skill-head">
+            <img class="skill-icon" src="${iconSrc}" alt="" onerror="this.src='assets/icons/sm_sword.png'">
+            <div class="skill-title-wrap">
+              <div class="skill-title">
+                <span>${m.name}</span>
+                ${isPassive ? `<span class="tag passive">被動</span>` : `<span class="tag">${TYPE_ZH[m.type] || m.type || "主動"}</span>`}
+                ${m.isBasic ? `<span class="tag basic">普攻</span>` : ""}
+                <span class="tag id">${id}</span>
+              </div>
+              <div class="skill-desc">${m.desc1 || "—"}</div>
+            </div>
+            ${isMod ? `<button class="btn small" data-sk-reset="${id}">↺ 還原</button>` : ""}
+          </div>
+          ${previewParts.length ? `<div class="skill-base-preview" data-sk-preview="${id}">${previewParts.join(" · ")}</div>` : ""}
+          <div class="param-list">
+            ${isPassive
+              ? paramRow("dmgMult", "被動效果倍率", dmgPct, 10, 500, 5, "%", ov.dmgMult === undefined)
+              : `
+                ${paramRow("dmgMult", "威力倍率", dmgPct, 10, 500, 5, "%", ov.dmgMult === undefined)}
+                ${paramRow("cdMult", "冷卻時間倍率", cdPct, 10, 300, 5, "%", ov.cdMult === undefined)}
+                ${paramRow("areaMult", "範圍/距離倍率", areaPct, 25, 400, 5, "%", ov.areaMult === undefined)}
+                ${m.baseCast > 0 || m.tags.includes("cast") ? paramRow("castMult", "詠唱時間倍率", castPct, 0, 300, 5, "%", ov.castMult === undefined) : ""}
+                ${(m.type === "buff" || m.type === "zone" || m.type === "orbit") ? paramRow("durMult", "持續時間倍率", durPct, 25, 400, 5, "%", ov.durMult === undefined) : ""}
+                ${paramRow("countAdd", "額外數量/目標", countAdd, -3, 15, 1, "個", countAdd === 0)}
+              `}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindSkillCardEvents(container) {
+      container.querySelectorAll("[data-sk-range], [data-sk-num]").forEach(el => {
+        const isRange = el.hasAttribute("data-sk-range");
+        const [id, field] = (isRange ? el.dataset.skRange : el.dataset.skNum).split(":");
+        el.oninput = () => {
+          const val = Number(el.value);
+          if (!Number.isFinite(val)) return;
+          const stored = field === "countAdd" ? val : val / 100;
+          setSkillParam(id, field, stored);
+          // 同步同一列 slider/number 與卡片外框樣式
+          const card = container.querySelector(`[data-skill-card="${id}"]`);
+          if (card) {
+            const pair = card.querySelector(isRange ? `[data-sk-num="${id}:${field}"]` : `[data-sk-range="${id}:${field}"]`);
+            if (pair) pair.value = val;
+            const row = el.closest(".param-row");
+            const isDef = field === "countAdd" ? Math.round(val) === 0 : Math.abs(val - 100) < 0.01;
+            if (row) row.classList.toggle("is-mod", !isDef);
+            card.classList.toggle("modified", isSkillModified(id));
+            // 即時刷新該技能卡片數值預覽文字
+            refreshSkillPreview(card, id);
+          }
+        };
+      });
+      container.querySelectorAll("[data-sk-reset]").forEach(btn => {
+        btn.onclick = () => {
+          delete draft.skills[btn.dataset.skReset];
+          updateSummaryAndBadges();
+          renderMain();
+        };
+      });
+    }
+
+    function refreshSkillPreview(card, id) {
+      const box = card.querySelector(`[data-sk-preview="${id}"]`);
+      if (!box) return;
+      const m = RO_SKILL_META[id];
+      const ov = getSkillDraft(id);
+      const g = draft.global;
+      const totalDmgMult = (g.dmgMult ?? 1) * (ov.dmgMult ?? 1);
+      const totalCdMult = (g.cdMult ?? 1) * (ov.cdMult ?? 1);
+      const totalAreaMult = (g.areaMult ?? 1) * (ov.areaMult ?? 1);
+      const countAdd = ov.countAdd ?? 0;
+      const parts = [];
+      if (m.baseDmg1 !== null) {
+        const dNew = Math.round(m.baseDmg1 * totalDmgMult * 10) / 10;
+        const diff = Math.abs(totalDmgMult - 1) > 1e-4;
+        parts.push(`Lv1 威力基準: <b class="${diff ? "changed" : ""}">${m.baseDmg1}${diff ? ` → ${dNew}` : ""}</b>`);
+      }
+      if (m.baseCd !== null) {
+        const cNew = Math.max(0.05, Math.round(m.baseCd * totalCdMult * 100) / 100);
+        const diff = Math.abs(totalCdMult - 1) > 1e-4;
+        parts.push(`基礎冷卻: <b class="${diff ? "changed" : ""}">${m.baseCd}s${diff ? ` → ${cNew}s` : ""}</b>`);
+      }
+      if (m.baseRange1 !== null) {
+        const rNew = Math.round(m.baseRange1 * totalAreaMult);
+        const diff = Math.abs(totalAreaMult - 1) > 1e-4;
+        parts.push(`基礎範圍/距: <b class="${diff ? "changed" : ""}">${m.baseRange1}${diff ? ` → ${rNew}` : ""}</b>`);
+      }
+      if (m.baseCount1 !== null) {
+        const kNew = m.baseCount1 + countAdd;
+        const diff = countAdd !== 0;
+        parts.push(`基礎次數/數: <b class="${diff ? "changed" : ""}">${m.baseCount1}${diff ? ` → ${kNew}` : ""}</b>`);
+      }
+      if (m.baseCast > 0) {
+        const ctNew = Math.round(m.baseCast * (g.castMult ?? 1) * (ov.castMult ?? 1) * 100) / 100;
+        parts.push(`詠唱: <b>${m.baseCast}s → ${ctNew}s</b>`);
+      }
+      box.innerHTML = parts.join(" · ");
+    }
+
+    function renderGlobalPanel(mp) {
+      const items = [
+        ["dmgMult", "全域技能／普攻威力倍率", 10, 500, 5, "%", "所有主動技能、普攻、被動技能的最終傷害再乘上此倍率"],
+        ["cdMult", "全域冷卻時間倍率", 10, 300, 5, "%", "100% 為原版；設為 50% 代表所有技能冷卻時間減半"],
+        ["areaMult", "全域範圍／攻擊距離倍率", 25, 400, 5, "%", "影響 AOE 範圍、區域大小及近戰攻擊距離"],
+        ["castMult", "全域詠唱時間倍率", 0, 300, 5, "%", "設為 0% 代表法師／祭司等所有讀條技能皆瞬發"],
+        ["durMult", "全域 Buff／地面持續倍率", 25, 400, 5, "%", "影響 Buff、火牆、水球陣、環繞類技能存在時間"],
+        ["hpMult", "全職業基礎 HP 倍率", 20, 500, 5, "%", "乘在所有一轉、擴充、二轉職業的起始基礎血量上"],
+        ["speedMult", "全職業移動速度倍率", 50, 300, 5, "%", "乘在所有職業的基礎移動速度上"]
+      ];
+      mp.innerHTML = `
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>🌐 全域倍率總控台</h2>
+              <p class="panel-desc">全域倍率會與下方個別職業／技能的調整相乘疊加；若只想微調單一角色，建議從左側直接點選該職業。</p>
+            </div>
+            <button id="btn-reset-global" class="btn small">↺ 還原全域倍率</button>
+          </div>
+          <div class="job-stats-grid">
+            ${items.map(([k, title, min, max, step, unit, desc]) => {
+              const pct = Math.round((draft.global[k] ?? 1) * 100);
+              const mod = Math.abs(pct - 100) > 0;
+              return `
+                <div class="stat-control ${mod ? "modified" : ""}" data-g-card="${k}">
+                  <div class="stat-top"><span>${title}</span><span class="stat-orig">預設 100%</span></div>
+                  <div class="ctrl-row">
+                    <input type="range" min="${min}" max="${max}" step="${step}" value="${Math.min(max, Math.max(min, pct))}" data-g-range="${k}">
+                    <input type="number" min="${min}" max="10000" step="${step}" value="${pct}" data-g-num="${k}">
+                    <span class="param-unit">${unit}</span>
+                  </div>
+                  <div class="skill-desc" style="margin-top:6px">${desc}</div>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+      mp.querySelectorAll("[data-g-range], [data-g-num]").forEach(el => {
+        const isRange = el.hasAttribute("data-g-range");
+        const k = isRange ? el.dataset.gRange : el.dataset.gNum;
+        el.oninput = () => {
+          const val = Number(el.value);
+          if (!Number.isFinite(val)) return;
+          draft.global[k] = Math.round((val / 100) * 10000) / 10000;
+          const card = mp.querySelector(`[data-g-card="${k}"]`);
+          if (card) {
+            const pair = card.querySelector(isRange ? `[data-g-num="${k}"]` : `[data-g-range="${k}"]`);
+            if (pair) pair.value = val;
+            card.classList.toggle("modified", Math.abs(val - 100) > 0.01);
+          }
+          updateSummaryAndBadges();
+        };
+      });
+      $("btn-reset-global").onclick = () => {
+        draft.global = { ...DEFAULT_GLOBAL };
+        updateSummaryAndBadges();
+        renderMain();
+      };
+    }
+
+    function renderJobsOverviewPanel(mp) {
+      const q = searchQuery.trim().toLowerCase();
+      const jobs = ALL_JOBS.filter(j => {
+        if (onlyModified && !isJobModified(j.id)) return false;
+        if (!q) return true;
+        return j.id.includes(q) || j.name.toLowerCase().includes(q) || (JOB_ZH[j.id] || "").includes(q);
+      });
+      mp.innerHTML = `
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>📊 全部職業基礎數值總覽</h2>
+              <p class="panel-desc">直接修改各職業原始 HP、移動速度與裝甲，或點選職業名稱進入技能細部調整。</p>
+            </div>
+            <label class="chip-toggle ${onlyModified ? "on" : ""}">
+              <input type="checkbox" id="chk-only-mod" ${onlyModified ? "checked" : ""} hidden />
+              ${onlyModified ? "✓ " : ""}只看已修改職業
+            </label>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="overview-table">
+              <thead>
+                <tr>
+                  <th>職業</th>
+                  <th>階級 / 屬性</th>
+                  <th>基礎 HP</th>
+                  <th>移動速度 Speed</th>
+                  <th>裝甲 Armor</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${jobs.map(j => {
+                  const o = RO_ORIG_JOBS[j.id];
+                  const ov = draft.jobs[j.id] || {};
+                  const hp = ov.hp ?? o.hp;
+                  const spd = ov.speed ?? o.speed;
+                  const arm = ov.armor ?? o.armor;
+                  return `
+                    <tr>
+                      <td>
+                        <b>${JOB_ZH[j.id] || j.name}</b><br>
+                        <small style="color:var(--muted)">${j.name} (<code>${j.id}</code>)</small>
+                      </td>
+                      <td>${o.rank === 2 ? "二轉" : o.tier === "extended" ? "擴充" : "一轉"} · ${o.scaling}</td>
+                      <td><input type="number" min="1" max="999999" value="${hp}" data-ov-job="${j.id}:hp"> <small style="color:var(--muted)">(${o.hp})</small></td>
+                      <td><input type="number" min="10" max="2000" value="${spd}" data-ov-job="${j.id}:speed"> <small style="color:var(--muted)">(${o.speed})</small></td>
+                      <td><input type="number" min="-999" max="9999" step="0.5" value="${arm}" data-ov-job="${j.id}:armor"> <small style="color:var(--muted)">(${o.armor})</small></td>
+                      <td>
+                        <button class="btn small" data-open-job="${j.id}">調技能</button>
+                        ${isJobModified(j.id) ? `<button class="btn small" data-reset-job="${j.id}">↺</button>` : ""}
+                      </td>
+                    </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      $("chk-only-mod").onchange = (e) => { onlyModified = e.target.checked; renderMain(); };
+      mp.querySelectorAll("[data-ov-job]").forEach(el => {
+        const [jid, field] = el.dataset.ovJob.split(":");
+        el.oninput = () => setJobParam(jid, field, el.value);
+      });
+      mp.querySelectorAll("[data-open-job]").forEach(btn => {
+        btn.onclick = () => {
+          activeTab = btn.dataset.openJob;
+          renderSidebar();
+          renderMain();
+        };
+      });
+      mp.querySelectorAll("[data-reset-job]").forEach(btn => {
+        btn.onclick = () => {
+          delete draft.jobs[btn.dataset.resetJob];
+          updateSummaryAndBadges();
+          renderMain();
+        };
+      });
+    }
+
+    function renderJobDetailPanel(mp, jobId) {
+      const orig = RO_ORIG_JOBS[jobId];
+      const ov = draft.jobs[jobId] || {};
+      const hp = ov.hp ?? orig.hp;
+      const spd = ov.speed ?? orig.speed;
+      const arm = ov.armor ?? orig.armor;
+
+      const jobSkillIds = (JOB_SKILLS[jobId] || []).filter(matchesSearch);
+      const chainNote = orig.base ? `（繼承自 ${JOB_ZH[orig.base] || orig.base}，以下一併列出該系可用技能）` : "";
+
+      const statCard = (field, label, val, origVal, min, max, step) => {
+        const mod = Math.abs(val - origVal) > 1e-6;
+        return `
+          <div class="stat-control ${mod ? "modified" : ""}" data-job-card="${field}">
+            <div class="stat-top"><span>${label}</span><span class="stat-orig">原版: ${origVal}</span></div>
+            <div class="ctrl-row">
+              <input type="range" min="${min}" max="${max}" step="${step}" value="${Math.min(max, Math.max(min, val))}" data-j-range="${field}">
+              <input type="number" min="${field === "armor" ? -999 : 1}" max="999999" step="${step}" value="${val}" data-j-num="${field}">
+            </div>
+          </div>`;
+      };
+
+      mp.innerHTML = `
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>${JOB_ZH[jobId] || orig.name} · ${orig.name} <span class="tag id">${jobId}</span></h2>
+              <p class="panel-desc">調整基礎角色能力數值 ${chainNote}</p>
+            </div>
+            ${isJobModified(jobId) ? `<button id="btn-reset-this-job" class="btn small">↺ 還原職業基礎值</button>` : ""}
+          </div>
+          <div class="job-stats-grid">
+            ${statCard("hp", "基礎 HP（生命值）", hp, orig.hp, Math.max(20, Math.round(orig.hp * 0.2)), Math.max(500, Math.round(orig.hp * 4)), 5)}
+            ${statCard("speed", "基礎 Speed（移動速度）", spd, orig.speed, 60, 450, 5)}
+            ${statCard("armor", "基礎 Armor（防禦裝甲）", arm, orig.armor, 0, 50, 1)}
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>🔥 職業專屬與相關技能 (${jobSkillIds.length})</h2>
+              <p class="panel-desc">每個技能皆可獨立調整威力百分比、冷卻、範圍、詠唱時間與額外次數。</p>
+            </div>
+            <label class="chip-toggle ${onlyModified ? "on" : ""}">
+              <input type="checkbox" id="chk-only-mod" ${onlyModified ? "checked" : ""} hidden />
+              ${onlyModified ? "✓ " : ""}只顯示已修改技能
+            </label>
+          </div>
+          <div class="skills-grid" id="skills-grid">
+            ${jobSkillIds.length ? jobSkillIds.map(makeSkillCardHtml).join("") : `<p class="panel-desc">沒有符合條件的技能。</p>`}
+          </div>
+        </div>
+      `;
+
+      mp.querySelectorAll("[data-j-range], [data-j-num]").forEach(el => {
+        const isRange = el.hasAttribute("data-j-range");
+        const field = isRange ? el.dataset.jRange : el.dataset.jNum;
+        el.oninput = () => {
+          const val = Number(el.value);
+          if (!Number.isFinite(val)) return;
+          setJobParam(jobId, field, val);
+          const card = mp.querySelector(`[data-job-card="${field}"]`);
+          if (card) {
+            const pair = card.querySelector(isRange ? `[data-j-num="${field}"]` : `[data-j-range="${field}"]`);
+            if (pair) pair.value = val;
+            card.classList.toggle("modified", Math.abs(val - orig[field]) > 1e-6);
+          }
+        };
+      });
+      const rBtn = $("btn-reset-this-job");
+      if (rBtn) rBtn.onclick = () => { delete draft.jobs[jobId]; updateSummaryAndBadges(); renderMain(); };
+      $("chk-only-mod").onchange = (e) => { onlyModified = e.target.checked; renderMain(); };
+      bindSkillCardEvents(mp);
+    }
+
+    function renderSkillListPanel(mp, title, subtitle, list) {
+      const filtered = list.filter(matchesSearch);
+      mp.innerHTML = `
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>${title} (${filtered.length})</h2>
+              <p class="panel-desc">${subtitle}</p>
+            </div>
+            <label class="chip-toggle ${onlyModified ? "on" : ""}">
+              <input type="checkbox" id="chk-only-mod" ${onlyModified ? "checked" : ""} hidden />
+              ${onlyModified ? "✓ " : ""}只顯示已修改技能
+            </label>
+          </div>
+          <div class="skills-grid">
+            ${filtered.length ? filtered.map(makeSkillCardHtml).join("") : `<p class="panel-desc">沒有符合搜尋或篩選條件的技能。</p>`}
+          </div>
+        </div>
+      `;
+      $("chk-only-mod").onchange = (e) => { onlyModified = e.target.checked; renderMain(); };
+      bindSkillCardEvents(mp);
+    }
+
+    function renderMain() {
+      const mp = $("main-panel");
+      if (activeTab === "global") return renderGlobalPanel(mp);
+      if (activeTab === "jobs_overview") return renderJobsOverviewPanel(mp);
+      if (activeTab === "basics") return renderSkillListPanel(mp, "⚔️ 武器普通攻擊列表", "對應不同裝備武器的普通攻擊動作，同樣支援調整威力百分比與攻速冷卻。", BASIC_SKILL_IDS);
+      if (activeTab === "passives") return renderSkillListPanel(mp, "🛡️ 被動技能列表", "被動技能可調整效果強度倍率（例如 200% 即所有加成效果加倍）。", PASSIVE_SKILL_IDS);
+      if (activeTab === "all_skills") return renderSkillListPanel(mp, "📚 全部技能一覽", "包含所有主動技、普攻與被動技；可使用上方搜尋欄快速篩選。", ALL_SKILL_IDS);
+      if (RO_ORIG_JOBS[activeTab]) return renderJobDetailPanel(mp, activeTab);
+    }
+
+    // 搜尋欄事件
+    $("search-input").oninput = (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.trim() && (activeTab === "global")) {
+        activeTab = "all_skills";
+        renderSidebar();
+      }
+      renderMain();
+    };
+
+    async function flushSwAndCache() {
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          for (const k of keys) {
+            if (k.startsWith("ro-shell-")) await caches.delete(k);
+          }
+        }
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          for (const reg of regs) {
+            await reg.update().catch(() => {});
+            if (reg.waiting) reg.waiting.postMessage("skip-waiting");
+          }
+        }
+      } catch {}
+    }
+
+    // 按 OK 覆蓋主檔案
+    $("btn-save-ok").onclick = async () => {
+      const btn = $("btn-save-ok");
+      btn.disabled = true;
+      btn.textContent = "寫入主檔案中…";
+      try {
+        const res = await fetch("/__offline__/save-balance", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(draft)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        draft = normalizeCfg(data.cfg);
+        savedSnapshot = JSON.stringify(draft);
+        applyRoBalance(draft);
+        updateSummaryAndBadges();
+        await flushSwAndCache();
+        showToast("✓ 成功覆蓋主檔案！重新整理遊戲分頁即可套用最新數值。", "ok");
+      } catch (err) {
+        showToast("寫入失敗：" + (err.message || err) + "（請確認是透過 serve_local.py 開啟）", "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✓ OK（覆蓋主檔案）";
+      }
+    };
+
+    // 全部恢復預設
+    $("btn-reset-all").onclick = async () => {
+      if (!confirm("確定要將所有全域、職業、技能設定全部恢復成遊戲原始出廠數值嗎？")) return;
+      draft = normalizeCfg(null);
+      if (serverOnline) {
+        try {
+          const res = await fetch("/__offline__/reset-balance", { method: "POST" });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            savedSnapshot = JSON.stringify(draft);
+            applyRoBalance(draft);
+            await flushSwAndCache();
+            showToast("✓ 已恢復原始數值並覆寫主檔案！", "ok");
+          }
+        } catch {}
+      } else {
+        showToast("已重設面板數值（尚未覆寫磁碟檔案）。", "ok");
+      }
+      renderSidebar();
+      renderMain();
+    };
+
+    // 匯出 / 匯入 JSON
+    $("btn-export").onclick = () => {
+      const blob = new Blob([JSON.stringify(draft, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ro-survivors-balance.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    $("file-import").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        draft = normalizeCfg(parsed);
+        renderSidebar();
+        renderMain();
+        showToast("✓ 已匯入 JSON 設定！記得按「OK（覆蓋主檔案）」寫入檔案。", "ok");
+      } catch (err) {
+        showToast("匯入失敗：JSON 格式錯誤", "err");
+      } finally {
+        e.target.value = "";
+      }
+    };
+
+    // 離開前未存檔提示
+    window.addEventListener("beforeunload", (e) => {
+      if (JSON.stringify(draft) !== savedSnapshot) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    renderSidebar();
+    renderMain();
+    checkServer();
+  </script>
+</body>
+</html>
