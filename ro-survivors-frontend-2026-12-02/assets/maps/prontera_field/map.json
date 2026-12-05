@@ -1,0 +1,31 @@
+{
+  "name": "prontera_field",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 280,
+    "h": 280
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 280,
+    "h": 280
+  },
+  "width": 140,
+  "height": 140,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "warps": [],
+  "start": [
+    140,
+    140
+  ]
+}

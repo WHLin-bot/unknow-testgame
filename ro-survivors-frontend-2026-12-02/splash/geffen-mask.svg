@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1584" height="672" viewBox="0 0 1584 672">
+  <!-- máscara del desenfoque de la portada (splash.css .sp-bg::before) para geffen.jpg, a su misma medida:
+       opaca (se desenfoca) en todo menos en la torre de Geffen con su brillo y la ciudad amurallada, que quedan
+       nítidas; borde difuminado -->
+  <defs>
+    <filter id="f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="12" /></filter>
+  </defs>
+  <path fill="#000" fill-rule="evenodd" filter="url(#f)"
+    d="M-100 -100H1684V772H-100Z
+       M1035 0L1062 0L1078 110L1085 220L1110 230L1112 290L1090 300L1300 280L1305 400L650 400L655 275L780 260L810 185L840 260L900 240L1000 250L1010 225L1018 110Z" />
+</svg>

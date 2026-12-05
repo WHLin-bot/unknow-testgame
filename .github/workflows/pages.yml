@@ -1,0 +1,41 @@
+name: Deploy RO Survivors to GitHub Pages
+
+on:
+  push:
+    paths:
+      - 'ro-survivors-frontend-2026-12-02/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Stage the game
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages"
+          rsync -a --exclude='/backup-info/' ro-survivors-frontend-2026-12-02/ "$RUNNER_TEMP/pages/"
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/pages
+      - name: Deploy the site
+        id: deployment
+        uses: actions/deploy-pages@v4

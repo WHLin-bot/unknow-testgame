@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Legal notice, rules and privacy · RO Survivors</title>
+    <meta name="description" content="RO Survivors rules of use, how accounts and trading work, what data is stored, who maintains the project and who owns Ragnarok Online." />
+    <link rel="canonical" href="https://ro-survivors.com/legal.html" />
+    <link rel="icon" type="image/png" href="app-icons/favicon-ro-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" />
+    <style>
+      /* misma paleta clara que el juego (style.css) */
+      :root { --blue-1: #6f8fd8; --blue-2: #3a5bb4; --blue-3: #24418e; --panel: #f6f8fd; --panel-2: #eaeff9; --line: #d3dbef; --border: #6b7ba8; --text: #24304f; --muted: #6c7896; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0; min-height: 100vh; font-family: Nunito, 'Segoe UI', Tahoma, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.6; color: var(--text);
+        background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.6), transparent 70%), linear-gradient(180deg, #b9cdf2 0%, #8fa8de 55%, #6b86c6 100%) fixed;
+        padding: 24px 16px 48px;
+      }
+      main { max-width: 820px; margin: 0 auto; background: linear-gradient(180deg, #fdfdff, var(--panel) 60%, #eef2fa); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 18px 50px rgba(36, 65, 142, 0.3); overflow: hidden; }
+      header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 20px; color: #fff; background: linear-gradient(180deg, #97b1e6 0%, #7d9ad6 45%, #5f7fc0 55%, #3a559a 100%); }
+      header h1 { margin: 0; flex: 1; font-size: 20px; font-weight: 900; text-shadow: 0 1px 0 #2f4a8a; }
+      .lang { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); }
+      .lang button { border: 0; background: none; font: inherit; font-weight: 900; font-size: 13px; color: var(--muted); padding: 3px 10px; border-radius: 999px; cursor: pointer; }
+      .lang button.active { background: var(--blue-2); color: #fff; }
+      article { padding: 6px 24px 24px; }
+      .lead { margin: 18px 0 4px; font-size: 16px; }
+      /* resumen: tarjetas de una línea */
+      .summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin: 14px 0 6px; padding: 0; list-style: none; }
+      .summary li { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 14px; line-height: 1.4; }
+      .summary b { display: block; color: var(--blue-3); }
+      .part { margin: 30px 0 0; padding-top: 10px; border-top: 2px solid var(--line); font-size: 13px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+      h2 { margin: 18px 0 8px; font-size: 18px; font-weight: 900; color: var(--blue-3); scroll-margin-top: 12px; }
+      h3 { margin: 14px 0 4px; font-size: 15px; font-weight: 900; color: var(--blue-2); }
+      p, ul, dl { margin: 6px 0; }
+      ul { padding-left: 20px; }
+      li { margin: 3px 0; }
+      dl.card { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; padding: 12px 14px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
+      dl.card dt { font-weight: 900; color: var(--blue-3); }
+      dl.card dd { margin: 0; }
+      b { font-weight: 800; }
+      a { color: var(--blue-2); font-weight: 800; }
+      .box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+      .muted { color: var(--muted); font-size: 13px; }
+      .back { display: inline-block; margin-top: 22px; padding: 10px 18px; border-radius: 12px; color: #fff; text-decoration: none; background: linear-gradient(180deg, #8eaaf0, var(--blue-2)); box-shadow: 0 3px 0 #2f4a8a; }
+      [data-lang] { display: none; }
+      html[lang='es'] [data-lang='es'], html[lang='en'] [data-lang='en'], html[lang='zh-TW'] [data-lang='zh-TW'] { display: block; }
+      @media (max-width: 560px) { article { padding: 4px 16px 20px; } dl.card { grid-template-columns: 1fr; gap: 2px; } dl.card dd { margin-bottom: 8px; } }
+    </style>
+  </head>
+  <body>
+    <!-- Cloudflare no cifra los correos de la página (su script no corre en la ventana del aviso legal del juego) -->
+    <!--email_off-->
+    <main>
+      <header>
+        <h1><span data-lang="es">Aviso legal, normas y privacidad</span><span data-lang="en">Legal notice, rules and privacy</span><span data-lang="zh-TW">法律聲明、規則與隱私</span></h1>
+        <div class="lang"><button data-set="es">ES</button><button data-set="en">EN</button><button data-set="zh-TW">中文</button></div>
+      </header>
+
+      <!-- ===================== ESPAÑOL ===================== -->
+      <article data-lang="es">
+        <p class="lead">La fuente de Prontera, los Poring botando por el empedrado, la música de Payon sonando de fondo… y cientos de monstruos viniendo a por ti. De esas ganas de volver a Rune-Midgard, convertidas en oleadas que se juegan desde el navegador, sale RO Survivors. Si solo tienes un momento, esto es lo importante:</p>
+        <ul class="summary" id="resumen">
+          <li><b>Gratis de verdad</b>Ni anuncios ni pagos dentro del juego.</li>
+          <li><b>Invitado o cuenta</b>En los dos casos tu partida se guarda en nuestro servidor; como invitado, solo la sigue este navegador.</li>
+          <li><b>Chat, comercio y grupos, con cuenta</b>Los invitados juegan solos: no escriben en el chat ni comercian.</li>
+          <li><b>Tolerancia cero con las trampas y el RMT</b>Lo sospechoso y vender por dinero real se castiga borrando la cuenta.</li>
+          <li><b>No oficial</b>Ragnarok Online es de Gravity y Lee Myoung-Jin.</li>
+          <li><b>¿Dudas o avisos?</b><a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a></li>
+        </ul>
+
+        <p class="part">Lo que te afecta como jugador</p>
+
+        <h2 id="cuentas">Jugar como invitado o con cuenta</h2>
+        <h3>Como invitado</h3>
+        <p>Entras sin registrarte: el servidor le da a este navegador una cuenta de invitado (un número, sin nombre ni contraseña) y tu partida se guarda allí y se revisa como la de cualquier cuenta. Solo este navegador puede seguirla: si borras sus datos o cambias de dispositivo, la pierdes. Si pasas 30 días sin jugar como invitado, se borra del servidor. Sin conexión al abrir el juego, se guarda en el navegador hasta que vuelva. Puedes jugar todos los stages y pasear por la plaza, pero <b>no puedes escribir en el chat, comerciar ni formar grupo</b> con otros jugadores (sí ves el chat y puedes usar emotes).</p>
+        <h3>Con cuenta</h3>
+        <p>Solo pide un usuario y una contraseña, sin email. Tu partida se guarda en nuestro servidor y puedes seguirla desde cualquier dispositivo. Con cuenta se puede escribir en el chat, comerciar en la plaza y jugar en grupo, y los nombres de tus personajes son solo tuyos: nadie más puede usarlos. En la plaza, quien juega como invitado sale marcado como tal.</p>
+        <p>No hay email: si olvidas la contraseña, <b>la única forma de recuperar la cuenta son las preguntas de seguridad</b> (5 gustos sobre Ragnarok elegidos de una lista, nada personal). Son opcionales, pero sin ellas, o sin recordar las respuestas, una contraseña olvidada no se puede recuperar. La cuenta es personal: no la compartas ni uses la de otra persona.</p>
+        <h3>Pasar tu partida de invitado a una cuenta</h3>
+        <p>Al crear la cuenta puedes subir los personajes que tenías como invitado en ese navegador:</p>
+        <ul>
+          <li><b>Se traen</b> los personajes con sus niveles, estadísticas y talentos, los pets, los logros, el equipo y las cartas.</li>
+          <li><b>No se traen</b> los Puntos Kafra ni los minerales: la cuenta empieza con 0.</li>
+          <li><b>El equipo y las cartas que vienen de invitado quedan ligados a la cuenta</b>: los puedes usar, encajar y vender en la tienda, pero no comerciar con otros jugadores.</li>
+          <li>Si el nombre de algún personaje ya lo usa otra cuenta, te pediremos que elijas otro antes de jugar con él.</li>
+          <li>Lo subido deja de estar en el modo invitado de ese navegador, así que no se puede subir dos veces.</li>
+        </ul>
+        <p>Es así porque una partida de invitado vive en el navegador y nadie puede comprobar cómo se consiguió. Para que el comercio sea justo, solo pasa de mano lo que se ha conseguido jugando con una cuenta.</p>
+
+        <h2 id="comercio">Qué se puede comerciar</h2>
+        <p>El comercio es solo entre cuentas distintas. El servidor comprueba cada intercambio y solo deja dar lo que ha visto conseguir a esa cuenta:</p>
+        <ul>
+          <li>El equipo que cae en tus partidas, siempre que sea algo que ese stage puede soltar y en una cantidad normal para lo que has jugado.</li>
+          <li>Lo que recibes en otro comercio y lo que refinas en el herrero.</li>
+          <li>Los Puntos Kafra de vender en la tienda, los minerales que compras con ellos y las cartas de tus partidas.</li>
+        </ul>
+        <p>Todo lo demás queda <b>ligado</b>: lo traído de invitado, lo que aparece sin haber jugado una partida, lo que supera lo normal o lo que cambia sin pasar por el servidor. Lo ligado se sigue usando, pero no se puede dar. Tampoco se comercia el equipo inicial ni lo que lleva puesto algún personaje.</p>
+        <p>La tienda, la compra de minerales y el herrero los hace el servidor, y el resultado de cada refine lo decide él. Si el juego intenta guardar Puntos Kafra, minerales o refines que no ha conseguido por esas vías, el servidor los deshace.</p>
+        <p>Un comercio confirmado por los dos es definitivo: no devolvemos objetos perdidos por un error o por fiarse de quien no debía.</p>
+
+        <h2 id="normas">Normas de uso</h2>
+        <p>Al jugar con cuenta o entrar en la plaza aceptas estas normas. Está prohibido:</p>
+        <ul>
+          <li>Modificar el juego, su código, tus datos guardados o lo que se manda al servidor, y usar la consola del navegador, extensiones o programas para sacar ventaja.</li>
+          <li>Crear o duplicar objetos, cartas, minerales o Puntos Kafra, o aprovechar un error del juego en lugar de avisarnos.</li>
+          <li>Usar bots, macros o cualquier forma de jugar automáticamente.</li>
+          <li>Vender o comprar cuentas, objetos o Puntos Kafra por dinero real o fuera del juego (RMT, <i>real money trading</i>).</li>
+          <li>Usar varias cuentas para pasarse objetos entre ellas o saltarse los límites del juego.</li>
+          <li>Insultar, acosar, usar nombres ofensivos, hacerse pasar por otra persona o publicar datos personales tuyos o de otros.</li>
+        </ul>
+        <p class="box"><b>Tolerancia cero.</b> Cualquier acción sospechosa de trampa que detectemos se penaliza con el <b>borrado definitivo de la cuenta</b>, con todos sus personajes y objetos, sin aviso previo y sin compensación. La sanción puede alcanzar a otras cuentas de la misma persona, y lo conseguido con trampas puede retirarse también de las cuentas que lo hayan recibido. Quien se salte las normas de trato puede perder además el acceso a la plaza.</p>
+        <p class="box"><b>RMT = borrado de la cuenta.</b> Comprar o vender cuentas, objetos o Puntos Kafra por dinero real, o anunciarlo, se castiga con el <b>borrado definitivo de las cuentas</b> de quien vende y de quien compra, sin aviso previo y sin compensación. Nada del juego tiene valor fuera de él.</p>
+        <p>Si alguien te molesta o hace trampas, denúncialo desde su menú en la plaza: lo revisamos a mano. Para detectarlo, además, el servidor revisa automáticamente cada partida guardada, cada operación de la tienda y del herrero y cada comercio, y guarda el historial de lo que pasa con cada objeto. Si encuentras un error que da ventaja, escríbenos a <a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a>: avisar nunca se castiga, aprovecharlo sí.</p>
+        <p>RO Survivors es un proyecto de fans y se ofrece tal como está: puede cambiar, reiniciar el progreso de todos los jugadores (por ejemplo, para empezar una temporada nueva o tras un cambio de equilibrio) o cerrar en cualquier momento, sin que eso dé derecho a ninguna compensación. Las cuentas, los personajes, los objetos y los Puntos Kafra solo existen dentro del juego y no tienen valor fuera de él.</p>
+
+        <h2 id="datos">Qué se guarda y dónde</h2>
+        <p><b>En tu navegador</b>, en su almacenamiento local: la sesión de invitado, una copia de la de tu cuenta, la sesión de la cuenta, los ajustes y el retrato del perfil. Para que la web arranque rápido, la app guarda también una copia de sus archivos y gráficos. No usamos cookies, y todo esto es lo justo para que el juego funcione.</p>
+        <p><b>En nuestro servidor</b>, con cuenta o como invitado (en ese caso, sin usuario ni contraseña):</p>
+        <ul>
+          <li>tu usuario y una huella cifrada de la contraseña, que no permite recuperarla;</li>
+          <li>si las configuras, una huella cifrada de tus respuestas a las preguntas de seguridad (tampoco se pueden leer: solo sirve para comprobarlas);</li>
+          <li>las sesiones abiertas, que caducan a los 90 días sin usarse;</li>
+          <li>tu partida: personajes, inventario, cartas, minerales, Puntos Kafra, pets, logros y la partida que dejes a medias;</li>
+          <li>lo necesario para proteger la economía y aplicar estas normas: qué stages empiezas y cuándo, los comercios que haces (con quién y qué), la historia de cada objeto (dónde salió, comercios, refines, ventas) y los avisos cuando algo no cuadra;</li>
+          <li>en la Endless Tower (solo con cuenta), cada partida: tus movimientos y elecciones, para que el servidor la vuelva a jugar y compruebe el resultado, y su puntuación. Se guardan las grabaciones de las mejores de cada clase y de las que hay que revisar; las demás se descartan al comprobarlas. La clasificación enseña a todos el nombre de tu personaje, su job, su puntuación y el piso al que llegó.</li>
+        </ul>
+        <p>Se guarda mientras exista la cuenta; la de invitado se borra con todo lo suyo a los 30 días sin jugar. Las copias de seguridad diarias se borran a los 14 días.</p>
+        <p><b>Cierres inesperados:</b> si el juego se cierra de golpe en mitad de una partida, al volver a abrirlo manda al servidor un informe técnico para encontrar el fallo: el aparato y el navegador (lo que el navegador dice de sí mismo), el país que indica Cloudflare, la versión del juego, el stage, el job, datos de rendimiento (FPS, memoria, gráficos) y tu cuenta si has entrado con ella. Se borra a los 60 días.</p>
+
+        <h2 id="plaza">La plaza online de Prontera</h2>
+        <p>Al entrar en la plaza se comparte con los jugadores presentes:</p>
+        <ul>
+          <li>el nombre de tu personaje, su job y su aspecto;</li>
+          <li>su ficha: equipo, estadísticas y mejores marcas;</li>
+          <li>los mensajes que escribas, los comercios que propongas y las invitaciones de grupo.</li>
+        </ul>
+        <p>El servidor reparte esa información en tiempo real. Para poder revisar denuncias guarda <b>24 horas</b> el chat general y el de comercio, los susurros y el chat de la ventana de comercio, y luego se borran solos; los susurros y la ventana de comercio no los lee nadie salvo que uno de los dos <b>denuncie</b> al otro. Si alguien denuncia a un jugador (desde su menú en la plaza) se guardan, para revisarlo, quién denuncia, el motivo, los últimos mensajes del denunciado, lo que se han dicho los dos en privado en esas 24 horas, lo que ha escrito el denunciado en el chat general y el de comercio y la última hora de esos dos chats; se borra todo solo a los 90 días. Mientras estás conectado conoce tu dirección IP, que usa para no aceptar demasiadas conexiones ni intentos de inicio de sesión desde un mismo sitio; no la guarda con tu cuenta. Solo si una cuenta queda bloqueada por hacer trampas se guarda la IP desde la que se hicieron (en IPv6, solo su parte de red) durante <b>30 días</b>, para no dejar crear cuentas ni entrar desde ella, y se borra sola. De una cuenta bloqueada también se apunta, otros <b>30 días</b>, la conexión desde la que vuelve a entrar o a guardar; si desde una misma conexión quedan bloqueadas dos cuentas, esa conexión se bloquea 30 días. Los registros técnicos del servidor web sí pueden incluirla, y se borran solos a los 14 días.</p>
+        <p>También se apunta una lista de sucesos con hora: qué personaje entra o sale, cambia de canal, comercia o sale de expedición en grupo. Esa lista no lleva IPs ni mensajes y se borra en un máximo de 30 días.</p>
+        <p><b>Cuentas investigadas:</b> si una cuenta está bajo investigación por trampas o por comercio con dinero real (por denuncias o por lo que se ve en el juego), mientras dure se guarda <b>90 días</b> todo lo que escribe y le escriben (chat general, de comercio, local, 中文, de grupo, susurros y ventana de comercio) y las IPs desde las que entra o guarda (en IPv6, solo su parte de red), junto con las cuentas que entran desde esas mismas conexiones, que también pueden quedar bajo investigación. Solo lo revisa el equipo del juego para decidir sanciones y se borra solo pasados los 90 días.</p>
+        <p><b>Detección de trampas en el navegador:</b> mientras juegas, el juego comprueba en su propia página si hay programas de terceros que la manejan o la cambian (asistentes de Tampermonkey, bots, extensiones que juegan solas). Mira lo que esos programas añaden a la página (elementos y scripts), las entradas lanzadas por un script en lugar de por ti, si la partida sigue con la pestaña oculta, si se han cambiado funciones del juego o del navegador y las huellas conocidas que dejan en el almacenamiento local. No mira nada fuera del juego: ni otras pestañas o webs, ni tus archivos, ni tu historial, ni la pantalla. Solo si encuentra algo, y solo con cuenta, manda al servidor lo que ha visto: qué huella es; del elemento añadido, su tamaño, su posición, su estilo y, si es el de uno de esos programas, su texto; y, si es un script, su código, que es del programa y no lleva datos tuyos. La cuenta pasa a estar bajo investigación (lo de arriba), y estos avisos no bloquean nada por sí solos: una persona del equipo los revisa antes de decidir una sanción. Los avisos se borran a los <b>90 días</b>; el código de esos programas se guarda para estudiar cómo hacen trampa.</p>
+
+        <h2 id="terceros">Servicios externos</h2>
+        <ul>
+          <li><b>OVHcloud</b> aloja el servidor en su centro de datos de Beauharnois (Canadá). La Comisión Europea reconoce que Canadá protege los datos personales a un nivel adecuado.</li>
+          <li><b>Cloudflare, Inc.</b> sirve las páginas y, para ello, ve tu IP. Sus transferencias fuera de la UE se cubren con cláusulas contractuales tipo y con el Marco de Privacidad de Datos UE-EE. UU.</li>
+          <li><b>Google Fonts</b> entrega las tipografías; tu navegador las descarga de servidores de Google.</li>
+          <li><b>X</b> y <b>Discord</b> solo entran en juego si pulsas sus enlaces, y se rigen por sus propias políticas.</li>
+        </ul>
+        <p><b>Visitas:</b> al abrir la portada contamos de dónde llegas (la web desde la que vienes, sin lo que va detrás de la «?», o la etiqueta del enlace, como <code>?ref=</code>), el país que nos indica Cloudflare, el idioma del navegador, si es móvil u ordenador y si es tu primera visita en ese navegador (para eso se guarda una marca en su almacenamiento local). No se guarda tu IP ni nada que te identifique ni se une a tu cuenta; solo sirve para saber qué enlaces traen gente, y se borra a los 180 días.</p>
+        <p>No vendemos ni regalamos datos a nadie, y no hay publicidad, analítica de terceros ni perfiles.</p>
+
+        <h2 id="derechos">Tus derechos sobre tus datos</h2>
+        <p>Usamos tus datos porque son imprescindibles para darte lo que pides: tu cuenta, tu partida guardada y la plaza (art. 6.1.b del RGPD). El límite de conexiones, la lista de sucesos, el historial de objetos y comercios y los avisos se basan en nuestro interés legítimo en mantener el juego justo y a salvo para todos (art. 6.1.f). Responsable: Reven4nt.</p>
+        <p>Puedes pedir en cualquier momento ver, corregir o borrar lo que tengamos sobre ti (también la cuenta entera), limitar su uso, oponerte o llevártelo: escribe a <a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a> con tu usuario. Si la respuesta no te convence, puedes reclamar a la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+        <p>La ley española pide permiso de padres o tutores a los menores de 14 años para este tipo de servicios, así que, si es tu caso, pídelo antes de crear una cuenta o entrar en la plaza.</p>
+        <p class="muted">Última revisión: 16 de noviembre de 2026.</p>
+
+        <p class="part">Sobre el proyecto</p>
+
+        <h2 id="proyecto">Ficha del proyecto</h2>
+        <dl class="card">
+          <dt>Responsable</dt><dd>Reven4nt</dd>
+          <dt>Correo</dt><dd><a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a></dd>
+          <dt>Novedades</dt><dd><a href="https://x.com/Reven4nt" target="_blank" rel="noopener">x.com/Reven4nt</a></dd>
+          <dt>Precio</dt><dd>Gratis.</dd>
+          <dt>Dónde se juega</dt><dd>Solo en ro-survivors.com, desde el navegador o instalado como app desde él.</dd>
+          <dt>Estado</dt><dd>En desarrollo y mantenido en el tiempo libre: puede cambiar, perder progreso en alguna actualización o cerrar, sin derecho a compensación.</dd>
+        </dl>
+
+        <h2 id="propiedad">Propiedad intelectual</h2>
+        <p>RO Survivors es una obra de fans y <b>no está respaldada por Gravity Co., Ltd., Lee Myoung-Jin (studio DTDS) ni ninguna distribuidora de Ragnarok Online</b>. Los gráficos, mapas, modelos, efectos, iconos, sonidos y música proceden del cliente de Ragnarok Online y, como el propio nombre y su mundo, pertenecen a © Gravity Co., Ltd. &amp; Lee Myoung-Jin (studio DTDS); aquí no se reclama ningún derecho sobre ellos.</p>
+        <p>Es propio del proyecto el código del juego, de la interfaz y del servidor, y también el diseño del juego, sus sistemas y sus textos: © 2026 Reven4nt, todos los derechos reservados. <b>No se permite copiar, modificar, alojar ni distribuir el juego ni su código</b>, ni en otra web ni como servidor o versión aparte, sin permiso por escrito. El único sitio oficial es ro-survivors.com; cualquier otra copia no es oficial y no tiene relación con el proyecto. Las tipografías Nunito, Cinzel y Cinzel Decorative tienen licencia SIL Open Font License. Los logotipos de X y Discord pertenecen a sus empresas y solo aparecen en sus enlaces.</p>
+
+        <h2 id="retirada">Avisos de titulares de derechos</h2>
+        <p>Si tienes derechos sobre algo de lo que aparece aquí, o actúas en nombre de quien los tiene, escríbenos a <a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a> contando qué te preocupa. Basta un correo normal. Retiraremos lo que pidas, sea una parte o el juego completo, lo antes posible y como mucho en tres días.</p>
+
+        <a class="back" href="./">Volver al juego</a>
+      </article>
+
+      <!-- ===================== ENGLISH ===================== -->
+      <article data-lang="en">
+        <p class="lead">The Prontera fountain, Porings bouncing across the cobblestones, the Payon theme playing in the background… and hundreds of monsters coming for you. RO Survivors grew out of wanting to go back to Rune-Midgard, turned into waves you can play right in your browser. If you only have a moment, this is what matters:</p>
+        <ul class="summary" id="summary">
+          <li><b>Truly free</b>No ads and no in-game payments.</li>
+          <li><b>Guest or account</b>Either way your progress is saved on our server; as a guest, only this browser can continue it.</li>
+          <li><b>Chat, trading and parties need an account</b>Guests play solo: they can't write in the chat or trade.</li>
+          <li><b>Zero tolerance for cheating and RMT</b>Anything suspicious, or selling for real money, is punished by deleting the account.</li>
+          <li><b>Unofficial</b>Ragnarok Online belongs to Gravity and Lee Myoung-Jin.</li>
+          <li><b>Questions or notices?</b><a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a></li>
+        </ul>
+
+        <p class="part">What affects you as a player</p>
+
+        <h2 id="accounts">Playing as a guest or with an account</h2>
+        <h3>As a guest</h3>
+        <p>You jump in without signing up: the server gives this browser a guest account (a number, no name or password) and your progress is saved there and checked like any other account. Only this browser can continue it: if you clear its data or switch devices, it's gone. After 30 days without playing as a guest, it is deleted from the server. If you're offline when the game opens, it is kept in the browser until the connection is back. You can play every stage and walk around the square, but <b>you can't write in the chat, trade or form a party</b> with other players (you can still read the chat and use emotes).</p>
+        <h3>With an account</h3>
+        <p>All it takes is a username and a password, no email. Your progress is saved on our server and you can pick it up from any device. With an account you can write in the chat, trade in the square and play in a party, and your characters’ names are yours alone: nobody else can use them. In the square, guests are marked as such.</p>
+        <p>There is no email: if you forget your password, <b>the only way to recover the account is the security questions</b> (5 Ragnarok favourites picked from a list, nothing personal). They are optional, but without them, or without remembering the answers, a forgotten password can’t be recovered. Accounts are personal: don't share yours or use someone else's.</p>
+        <h3>Moving your guest progress to an account</h3>
+        <p>When you create the account you can upload the characters you had as a guest in that browser:</p>
+        <ul>
+          <li><b>Brought over:</b> your characters with their levels, stats and talents, your pets, achievements, gear and cards.</li>
+          <li><b>Not brought over:</b> Kafra Points and ores; the account starts with 0.</li>
+          <li><b>Gear and cards coming from guest mode are bound to the account</b>: you can use them, socket them and sell them at the shop, but not trade them to other players.</li>
+          <li>If another account already uses one of your characters’ names, you'll be asked to pick a new one before playing with it.</li>
+          <li>Whatever you upload stops being available in that browser's guest mode, so it can't be uploaded twice.</li>
+        </ul>
+        <p>This is because guest progress lives in the browser and nobody can check how it was obtained. To keep trading fair, only what was earned playing with an account can change hands.</p>
+
+        <h2 id="trading">What can be traded</h2>
+        <p>Trading only happens between different accounts. The server checks every trade and only lets an account give what it has seen that account earn:</p>
+        <ul>
+          <li>Gear that drops in your runs, as long as that stage can drop it and in a normal amount for how long you played.</li>
+          <li>What you receive in another trade and what you refine at the blacksmith.</li>
+          <li>Kafra Points from selling at the shop, ores bought with them and cards from your runs.</li>
+        </ul>
+        <p>Everything else is <b>bound</b>: what came from guest mode, what shows up without playing a run, what goes beyond normal amounts or what changes without going through the server. Bound things can still be used, but not given away. Starter gear and anything a character is wearing can't be traded either.</p>
+        <p>The shop, ore purchases and the blacksmith are handled by the server, and the server decides the outcome of every refine. If the game tries to save Kafra Points, ores or refine levels it didn't get that way, the server undoes them.</p>
+        <p>A trade confirmed by both players is final: we don't return items lost by mistake or by trusting the wrong person.</p>
+
+        <h2 id="rules">Rules of use</h2>
+        <p>By playing with an account or entering the square you accept these rules. It is forbidden to:</p>
+        <ul>
+          <li>Modify the game, its code, your saved data or what is sent to the server, or use the browser console, extensions or programs to gain an advantage.</li>
+          <li>Create or duplicate items, cards, ores or Kafra Points, or exploit a bug instead of reporting it.</li>
+          <li>Use bots, macros or any form of automated play.</li>
+          <li>Sell or buy accounts, items or Kafra Points for real money or outside the game (RMT, <i>real money trading</i>).</li>
+          <li>Use several accounts to pass items between them or get around the game's limits.</li>
+          <li>Insult, harass, use offensive names, impersonate someone or post personal details about yourself or others.</li>
+        </ul>
+        <p class="box"><b>Zero tolerance.</b> Any suspected cheating we detect is punished by <b>permanently deleting the account</b>, with all its characters and items, without prior notice and without compensation. The penalty can extend to other accounts of the same person, and anything obtained by cheating can also be removed from accounts that received it. Breaking the conduct rules can also cost you access to the square.</p>
+        <p class="box"><b>RMT = account deletion.</b> Buying or selling accounts, items or Kafra Points for real money, or advertising it, is punished by <b>permanently deleting the accounts</b> of both the seller and the buyer, without prior notice and without compensation. Nothing in the game has any value outside it.</p>
+        <p>If someone harasses you or cheats, report them from their menu in the square: we review reports by hand. To detect it, the server also automatically checks every saved run, every shop and blacksmith operation and every trade, and keeps a history of what happens to each item. If you find a bug that gives an advantage, email us at <a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a>: reporting it is never punished, exploiting it is.</p>
+        <p>RO Survivors is a fan project offered as is: it may change, reset every player’s progress (for example, to start a new season or after a balance change) or shut down at any time, without giving any right to compensation. Accounts, characters, items and Kafra Points only exist inside the game and have no value outside it.</p>
+
+        <h2 id="data">What is stored and where</h2>
+        <p><b>In your browser</b>, in its local storage: your guest session, a copy of your account's progress, the account session, settings and your profile portrait. So the site starts quickly, the app also keeps a copy of its files and graphics. We don't use cookies, and all of this is just what the game needs to work.</p>
+        <p><b>On our server</b>, with an account or as a guest (then without a username or password):</p>
+        <ul>
+          <li>your username and an encrypted fingerprint of the password, which cannot be reversed;</li>
+          <li>if you set them up, an encrypted fingerprint of your answers to the security questions (they can’t be read either: it only lets us check them);</li>
+          <li>open sessions, which expire after 90 days of not being used;</li>
+          <li>your progress: characters, inventory, cards, ores, Kafra Points, pets, achievements and any run you leave unfinished;</li>
+          <li>what is needed to protect the economy and enforce these rules: which stages you start and when, the trades you make (with whom and what), the history of each item (where it dropped, trades, refines, sales) and warnings when something doesn't add up;</li>
+          <li>in the Endless Tower (account only), every run: your movements and choices, so the server can replay it and check the result, and its score. Recordings of the best runs of each class and of those that need reviewing are kept; the rest are discarded once checked. The ladder shows everyone your character's name, job, score and the floor it reached.</li>
+        </ul>
+        <p>It is kept while the account exists; a guest account is deleted with everything in it after 30 days without playing. Daily backups are deleted after 14 days.</p>
+        <p><b>Unexpected closes:</b> if the game shuts down suddenly in the middle of a run, when you open it again it sends the server a technical report to find the bug: the device and browser (what the browser says about itself), the country Cloudflare reports, the game version, the stage, the job, performance data (FPS, memory, graphics) and your account if you are logged in. It is deleted after 60 days.</p>
+
+        <h2 id="square">The online Prontera square</h2>
+        <p>When you enter the square, the players there get:</p>
+        <ul>
+          <li>your character's name, job and look;</li>
+          <li>their profile: equipment, stats and best records;</li>
+          <li>the messages you write, the trades you propose and party invites.</li>
+        </ul>
+        <p>The server passes that along in real time. So that reports can be reviewed, it keeps the general and trade chats, whispers and the trade window chat for <b>24 hours</b>, after which they delete themselves; nobody reads whispers or the trade window unless one of the two players <b>reports</b> the other. If someone reports a player (from their menu in the square), the reporter, the reason, the reported player's latest messages, what the two said to each other privately in those 24 hours, what the reported player wrote in the general and trade chats and the last hour of those two chats are kept for review; all of it is deleted automatically after 90 days. While you are connected it knows your IP address, which it uses to avoid accepting too many connections or sign-in attempts from the same place; it does not store it with your account. Only if an account is banned for cheating is the IP it was done from kept (for IPv6, only its network part) for <b>30 days</b>, to stop new accounts and sign-ins from it, and then it deletes itself. For a banned account, the connection it comes back from to sign in or save is also noted for another <b>30 days</b>; if two accounts end up banned from the same connection, that connection is blocked for 30 days. The web server's technical logs may include it, and they delete themselves after 14 days.</p>
+        <p>A timestamped list of events is also noted down: which character enters or leaves, switches channel, trades or heads out on a party expedition. That list holds no IPs or messages and is deleted within 30 days at most.</p>
+        <p><b>Accounts under investigation:</b> if an account is being investigated for cheating or real-money trading (because of reports or what is seen in the game), for as long as that lasts everything it writes and is written to it (general, trade, local, 中文 and party chat, whispers and the trade window) is kept for <b>90 days</b>, along with the IPs it signs in or saves from (for IPv6, only the network part) and the accounts that sign in from those same connections, which may also come under investigation. Only the game team reviews it, to decide on sanctions, and it deletes itself after 90 days.</p>
+        <p><b>Cheat detection in the browser:</b> while you play, the game checks its own page for third-party programs that drive or change it (Tampermonkey helpers, bots, extensions that play by themselves). It looks at what those programs add to the page (elements and scripts), input fired by a script instead of by you, whether the run keeps going with the tab hidden, whether game or browser functions have been changed, and the known traces they leave in local storage. It looks at nothing outside the game: not other tabs or websites, not your files, not your history, not your screen. Only if it finds something, and only with an account, it sends the server what it saw: which trace it is; for an added element, its size, position, style and, if it belongs to one of those programs, its text; and, for a script, its code, which belongs to the program and carries no data of yours. The account comes under investigation (see above), and these reports never block anything on their own: a person on the team reviews them before deciding on a sanction. The reports are deleted after <b>90 days</b>; the code of those programs is kept to study how they cheat.</p>
+
+        <h2 id="third-parties">External services</h2>
+        <ul>
+          <li><b>OVHcloud</b> hosts the server in its Beauharnois data center (Canada). The European Commission recognizes that Canada protects personal data at an adequate level.</li>
+          <li><b>Cloudflare, Inc.</b> serves the pages and sees your IP to do so. Its transfers outside the EU are covered by standard contractual clauses and the EU-US Data Privacy Framework.</li>
+          <li><b>Google Fonts</b> delivers the typefaces; your browser downloads them from Google's servers.</li>
+          <li><b>X</b> and <b>Discord</b> only come into play if you click their links, and are governed by their own policies.</li>
+        </ul>
+        <p><b>Visits:</b> when you open the title screen we count where you came from (the site you came from, without anything after the “?”, or the link's tag such as <code>?ref=</code>), the country Cloudflare tells us, your browser language, whether it is a phone or a computer and whether it is your first visit in that browser (a mark is kept in its local storage for that). Your IP is not stored, nothing identifies you and it is not linked to your account; it only tells us which links bring people, and it is deleted after 180 days.</p>
+        <p>We don't sell or give away data to anyone, and there is no advertising, third-party analytics or profiling.</p>
+
+        <h2 id="rights">Your rights over your data</h2>
+        <p>We use your data because it is essential to provide what you ask for: your account, your saved progress and the square (Art. 6.1.b GDPR). The connection limit, the event list, the item and trade history and the warnings rest on our legitimate interest in keeping the game fair and safe for everyone (Art. 6.1.f). Controller: Reven4nt.</p>
+        <p>At any time you can ask to see, correct or delete what we have about you (including the whole account), restrict its use, object to it or take it with you: write to <a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a> with your username. If the answer doesn't satisfy you, you can complain to the <a href="https://www.aepd.es" target="_blank" rel="noopener">Spanish Data Protection Agency (AEPD)</a>.</p>
+        <p>Spanish law requires parental or guardian consent for under-14s to use this kind of service, so if that is your case, ask before creating an account or entering the square.</p>
+        <p class="muted">Last reviewed: November 16, 2026.</p>
+
+        <p class="part">About the project</p>
+
+        <h2 id="project">Project details</h2>
+        <dl class="card">
+          <dt>Owner</dt><dd>Reven4nt</dd>
+          <dt>Email</dt><dd><a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a></dd>
+          <dt>News</dt><dd><a href="https://x.com/Reven4nt" target="_blank" rel="noopener">x.com/Reven4nt</a></dd>
+          <dt>Price</dt><dd>Free.</dd>
+          <dt>Where to play</dt><dd>Only at ro-survivors.com, in the browser or installed as an app from it.</dd>
+          <dt>Status</dt><dd>In development and maintained in spare time: it may change, lose progress in an update or shut down, with no right to compensation.</dd>
+        </dl>
+
+        <h2 id="ownership">Intellectual property</h2>
+        <p>RO Survivors is a fan work and <b>is not endorsed by Gravity Co., Ltd., Lee Myoung-Jin (studio DTDS) or any Ragnarok Online publisher</b>. The graphics, maps, models, effects, icons, sounds and music come from the Ragnarok Online client and, like the name itself and its world, belong to © Gravity Co., Ltd. &amp; Lee Myoung-Jin (studio DTDS); no rights over them are claimed here.</p>
+        <p>The game, interface and server code is the project's own. So are the game design, its systems and its texts: © 2026 Reven4nt, all rights reserved. <b>Copying, modifying, hosting or distributing the game or its code is not permitted</b>, whether on another website or as a separate server or version, without written permission. The only official site is ro-survivors.com; any other copy is unofficial and unrelated to the project. The Nunito, Cinzel and Cinzel Decorative typefaces are under the SIL Open Font License. The X and Discord logos belong to their companies and only appear on their links.</p>
+
+        <h2 id="takedown">Notices from rights holders</h2>
+        <p>If you hold rights over something shown here, or act for whoever does, email us at <a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a> explaining your concern. A plain email is enough. We will remove whatever you ask, whether a part or the whole game, as soon as possible and within three days at most.</p>
+
+        <a class="back" href="./">Back to the game</a>
+      </article>
+      <!-- ===================== 繁體中文 ===================== -->
+      <article data-lang="zh-TW">
+        <p class="lead">普隆德拉的噴泉、在石板路上蹦蹦跳跳的波利、背景裡播放的斐揚主題曲……還有數百隻衝著你來的怪物。RO Survivors 誕生於想重回盧恩-米德加茲的心情，化為可以直接在瀏覽器中遊玩的一波波怪物。如果你只有一點時間，以下是重點：</p>
+        <p class="muted">本中文版僅供參考；如有歧義，以西班牙文版為準。</p>
+        <ul class="summary" id="summary-zh">
+          <li><b>真正免費</b>沒有廣告，遊戲內也沒有付費。</li>
+          <li><b>訪客或帳號</b>兩種方式你的進度都會儲存在我們的伺服器上；訪客身分只有這個瀏覽器能繼續。</li>
+          <li><b>聊天、交易與組隊需要帳號</b>訪客只能單人遊玩：無法在聊天中發言或交易。</li>
+          <li><b>對作弊與 RMT 零容忍</b>任何可疑行為，或以現實金錢販賣，都會以刪除帳號處分。</li>
+          <li><b>非官方</b>Ragnarok Online 屬於 Gravity 與 Lee Myoung-Jin。</li>
+          <li><b>有問題或要通知我們？</b><a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a></li>
+        </ul>
+
+        <p class="part">與你身為玩家有關的事</p>
+
+        <h2 id="accounts-zh">以訪客或帳號遊玩</h2>
+        <h3>以訪客身分</h3>
+        <p>不必註冊就能開始：伺服器會給這個瀏覽器一個訪客帳號（一個編號，沒有名稱或密碼），你的進度會儲存在那裡，並像其他帳號一樣被檢查。只有這個瀏覽器能繼續：如果清除瀏覽器資料或換裝置，進度就會消失。以訪客身分 30 天沒有遊玩後，會從伺服器刪除。如果開啟遊戲時沒有網路，進度會暫存在瀏覽器中直到恢復連線。你可以玩所有關卡、在廣場走動，但<b>無法在聊天中發言、交易或與其他玩家組隊</b>（仍然可以閱讀聊天與使用表情）。</p>
+        <h3>以帳號遊玩</h3>
+        <p>只需要帳號名稱與密碼，不需要電子郵件。你的進度儲存在我們的伺服器上，可以在任何裝置繼續。有帳號就能在聊天中發言、在廣場交易與組隊遊玩，你的角色名稱也只屬於你：其他人無法使用。在廣場上，訪客會被標示出來。</p>
+        <p>因為沒有電子郵件，如果忘記密碼，<b>找回帳號的唯一方法是安全問題</b>（從列表中選出 5 個仙境傳說的最愛，沒有任何個人資料）。安全問題是選填的，但沒有設定，或不記得答案的話，忘記的密碼將無法找回。帳號是個人的：不要分享你的帳號，也不要使用別人的。</p>
+        <h3>把訪客進度轉移到帳號</h3>
+        <p>建立帳號時，你可以上傳在該瀏覽器中以訪客身分擁有的角色：</p>
+        <ul>
+          <li><b>會帶過去：</b>你的角色及其等級、素質與天賦、寵物、成就、裝備與卡片。</li>
+          <li><b>不會帶過去：</b>卡普拉點數與礦石；帳號從 0 開始。</li>
+          <li><b>來自訪客模式的裝備與卡片會綁定帳號</b>：可以使用、插卡並在商店販賣，但不能交易給其他玩家。</li>
+          <li>如果另一個帳號已經使用了你某個角色的名稱，用它遊玩前會請你另選一個名稱。</li>
+          <li>上傳的東西在該瀏覽器的訪客模式中就不再可用，所以無法上傳兩次。</li>
+        </ul>
+        <p>這是因為訪客進度存在瀏覽器中，沒有人能檢查它是如何取得的。為了讓交易保持公平，只有以帳號遊玩獲得的東西才能易手。</p>
+
+        <h2 id="trading-zh">可以交易什麼</h2>
+        <p>交易只能在不同帳號之間進行。伺服器會檢查每一筆交易，只允許帳號給出伺服器看到該帳號獲得的東西：</p>
+        <ul>
+          <li>在你的遊戲中掉落的裝備，前提是該關卡能掉落它，且數量對你遊玩的時間而言正常。</li>
+          <li>你在其他交易中收到的東西，以及在鐵匠處精煉的東西。</li>
+          <li>在商店販賣獲得的卡普拉點數、用它們買的礦石，以及你遊戲中獲得的卡片。</li>
+        </ul>
+        <p>其他一切都是<b>綁定</b>的：來自訪客模式的、沒有遊玩就出現的、超出正常數量的，或沒有經過伺服器就改變的東西。綁定的東西仍然可以使用，但不能送人。初始裝備與角色身上穿著的東西也不能交易。</p>
+        <p>商店、礦石購買與鐵匠都由伺服器處理，每次精煉的結果也由伺服器決定。如果遊戲試圖儲存不是透過這些方式取得的卡普拉點數、礦石或精煉等級，伺服器會將其還原。</p>
+        <p>雙方都確認的交易就是最終結果：我們不會歸還因失誤或信錯人而失去的物品。</p>
+
+        <h2 id="rules-zh">使用規範</h2>
+        <p>以帳號遊玩或進入廣場，即表示你接受這些規範。禁止：</p>
+        <ul>
+          <li>修改遊戲、其程式碼、你的存檔或傳送到伺服器的資料，或使用瀏覽器主控台、擴充功能或程式來取得優勢。</li>
+          <li>創造或複製物品、卡片、礦石或卡普拉點數，或利用漏洞而不是回報它。</li>
+          <li>使用機器人、巨集或任何形式的自動遊玩。</li>
+          <li>以現實金錢或在遊戲外販賣或購買帳號、物品或卡普拉點數（RMT，<i>real money trading</i>）。</li>
+          <li>使用多個帳號在它們之間轉移物品或規避遊戲的限制。</li>
+          <li>辱罵、騷擾、使用冒犯性的名稱、冒充他人，或公開你自己或他人的個人資料。</li>
+        </ul>
+        <p class="box"><b>零容忍。</b>我們偵測到的任何作弊嫌疑都會以<b>永久刪除帳號</b>處分，包括其所有角色與物品，不另行通知，也不予補償。處分可能擴及同一人的其他帳號，以作弊取得的東西也可能從收到它們的帳號中移除。違反行為規範也可能讓你失去進入廣場的權利。</p>
+        <p class="box"><b>RMT = 刪除帳號。</b>以現實金錢買賣帳號、物品或卡普拉點數，或為此打廣告，賣方與買方的帳號都會被<b>永久刪除</b>，不另行通知，也不予補償。遊戲中的任何東西在遊戲外都沒有價值。</p>
+        <p>如果有人騷擾你或作弊，請從廣場上對方的選單檢舉：我們會人工審查檢舉。為了偵測作弊，伺服器也會自動檢查每一局儲存的遊戲、每一次商店與鐵匠的操作以及每一筆交易，並保留每件物品的經歷。如果你發現能帶來優勢的漏洞，請寫信到 <a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a>：回報漏洞永遠不會受罰，利用漏洞才會。</p>
+        <p>RO Survivors 是依現狀提供的同人專案：它可能會改變、重置所有玩家的進度（例如開始新賽季或平衡調整後），或隨時關閉，而不產生任何補償的權利。帳號、角色、物品與卡普拉點數只存在於遊戲中，在遊戲外沒有任何價值。</p>
+
+        <h2 id="data-zh">儲存了什麼、存在哪裡</h2>
+        <p><b>在你的瀏覽器中</b>，其本機儲存空間：你的訪客登入、帳號進度的副本、帳號登入、設定與你的個人頭像。為了讓網站快速啟動，App 也會保留其檔案與圖形的副本。我們不使用 Cookie，這些都只是遊戲運作所需的東西。</p>
+        <p><b>在我們的伺服器上</b>，無論是帳號或訪客（訪客則沒有帳號名稱或密碼）：</p>
+        <ul>
+          <li>你的帳號名稱與密碼的加密指紋，無法還原；</li>
+          <li>如果你有設定，安全問題答案的加密指紋（同樣無法讀取：只能讓我們核對）；</li>
+          <li>開啟中的登入，90 天未使用後過期；</li>
+          <li>你的進度：角色、物品欄、卡片、礦石、卡普拉點數、寵物、成就，以及任何未完成的一局；</li>
+          <li>保護經濟與執行這些規範所需的資料：你開始了哪些關卡與時間、你進行的交易（與誰、交易什麼）、每件物品的經歷（在哪裡掉落、交易、精煉、販賣），以及數字對不上時的警示；</li>
+          <li>在無盡之塔（僅限帳號）中的每一局：你的移動與選擇，讓伺服器能重播並檢查結果，以及其分數。每個職業最佳的幾局與需要審查的幾局的紀錄會保留；其餘在檢查完後丟棄。排行榜會向所有人顯示你角色的名稱、職業、分數與到達的樓層。</li>
+        </ul>
+        <p>這些資料在帳號存在期間保留；訪客帳號在 30 天沒有遊玩後會連同其中一切被刪除。每日備份在 14 天後刪除。</p>
+        <p><b>意外關閉：</b>如果遊戲在一局中突然關閉，你再次開啟時，它會傳送一份技術報告到伺服器以找出錯誤：裝置與瀏覽器（瀏覽器自己提供的資訊）、Cloudflare 回報的國家、遊戲版本、關卡、職業、效能資料（FPS、記憶體、圖形），以及你登入時的帳號。這些資料在 60 天後刪除。</p>
+
+        <h2 id="square-zh">線上普隆德拉廣場</h2>
+        <p>你進入廣場時，在那裡的玩家會收到：</p>
+        <ul>
+          <li>你角色的名稱、職業與外觀；</li>
+          <li>其個人資料：裝備、素質與最佳紀錄；</li>
+          <li>你寫的訊息、你提議的交易與組隊邀請。</li>
+        </ul>
+        <p>伺服器會即時轉送這些資料。為了能審查檢舉，它會保留一般與交易聊天、密語以及交易視窗的聊天<b>24 小時</b>，之後自動刪除；除非兩名玩家中有一人<b>檢舉</b>另一人，否則沒有人會閱讀密語或交易視窗。如果有人檢舉一名玩家（從廣場上對方的選單），會保留檢舉人、原因、被檢舉玩家最近的訊息、兩人在那 24 小時內私下說的話、被檢舉玩家在一般與交易聊天中寫的內容，以及這兩個聊天的最後一小時，以供審查；這一切在 90 天後自動刪除。你連線期間伺服器會知道你的 IP 位址，用來避免接受來自同一處的過多連線或登入嘗試；它不會與你的帳號一起儲存。只有在帳號因作弊被封鎖時，才會保留作弊時使用的 IP（IPv6 只保留其網路部分）<b>30 天</b>，以阻止從該處建立新帳號與登入，之後自動刪除。被封鎖的帳號回來登入或儲存時使用的連線，也會再記錄<b>30 天</b>；如果兩個帳號在同一個連線上被封鎖，該連線會被封鎖 30 天。網頁伺服器的技術紀錄可能包含 IP，並在 14 天後自動刪除。</p>
+        <p>也會記錄一份附時間戳的事件列表：哪個角色進入或離開、切換頻道、交易或與隊伍出發遠征。這份列表不包含 IP 或訊息，最多 30 天內刪除。</p>
+        <p><b>調查中的帳號：</b>如果某個帳號因作弊或現金交易（RMT）正在接受調查（因為檢舉或遊戲中觀察到的情況），在調查期間，它所寫以及別人寫給它的所有內容（一般、交易、本地、中文與隊伍聊天、密語與交易視窗）都會保留<b>90 天</b>，連同它登入或儲存時使用的 IP（IPv6 只保留其網路部分），以及從相同連線登入的帳號，這些帳號也可能被列入調查。只有遊戲團隊會為了決定處分而審查這些資料，90 天後自動刪除。</p>
+        <p><b>瀏覽器中的作弊偵測：</b>你遊玩時，遊戲會檢查自己的網頁上是否有操控或修改它的第三方程式（Tampermonkey 輔助腳本、機器人、會自動遊玩的擴充功能）。它會查看這些程式加到網頁上的東西（元素與腳本）、由腳本而不是由你觸發的輸入、分頁隱藏時遊戲是否仍在進行、遊戲或瀏覽器的函式是否被更改，以及它們在本機儲存空間留下的已知痕跡。它不會查看遊戲以外的任何東西：不看其他分頁或網站、你的檔案、你的瀏覽紀錄，也不看你的螢幕。只有在發現異狀、且使用帳號時，才會把看到的內容傳給伺服器：是哪一種痕跡；被加入的元素的大小、位置、樣式，以及（如果是這類程式的元素）它的文字；如果是腳本，則是它的程式碼，那屬於該程式，不含你的任何資料。該帳號會被列入調查（見上文），這些通報本身不會封鎖任何東西：團隊成員會先審查，再決定是否處分。通報在 <b>90 天</b>後刪除；這些程式的程式碼會被保留，用來研究它們如何作弊。</p>
+
+        <h2 id="third-parties-zh">外部服務</h2>
+        <ul>
+          <li><b>OVHcloud</b> 在其位於 Beauharnois（加拿大）的資料中心託管伺服器。歐盟執委會認可加拿大對個人資料提供適當程度的保護。</li>
+          <li><b>Cloudflare, Inc.</b> 提供網頁服務，並因此看得到你的 IP。其歐盟以外的傳輸受標準契約條款與歐美資料隱私框架保障。</li>
+          <li><b>Google Fonts</b> 提供字型；你的瀏覽器會從 Google 的伺服器下載。</li>
+          <li><b>X</b> 與 <b>Discord</b> 只有在你點擊其連結時才會介入，並受其各自的政策規範。</li>
+        </ul>
+        <p><b>造訪：</b>你開啟標題畫面時，我們會統計你從哪裡來（你來自的網站，不含「?」之後的內容，或如 <code>?ref=</code> 的連結標籤）、Cloudflare 告訴我們的國家、你的瀏覽器語言、是手機還是電腦，以及是否為你在該瀏覽器的第一次造訪（為此會在其本機儲存空間保留一個標記）。不會儲存你的 IP，沒有任何能辨識你的資料，也不會與你的帳號連結；它只告訴我們哪些連結帶來了玩家，並在 180 天後刪除。</p>
+        <p>我們不會販賣或提供資料給任何人，也沒有廣告、第三方分析或用戶側寫。</p>
+
+        <h2 id="rights-zh">你對自己資料的權利</h2>
+        <p>我們使用你的資料，是因為這對提供你所要求的服務不可或缺：你的帳號、儲存的進度與廣場（GDPR 第 6.1.b 條）。連線限制、事件列表、物品與交易的經歷以及警示，基於我們維護遊戲對所有人公平與安全的正當利益（第 6.1.f 條）。資料控管者：Reven4nt。</p>
+        <p>你隨時可以要求查看、更正或刪除我們擁有的關於你的資料（包括整個帳號）、限制其使用、反對其使用或攜帶走：請附上你的帳號名稱寫信到 <a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a>。如果對回覆不滿意，你可以向<a href="https://www.aepd.es" target="_blank" rel="noopener">西班牙資料保護局（AEPD）</a>申訴。</p>
+        <p>西班牙法律規定，未滿 14 歲者使用這類服務需要父母或監護人同意，如果你是這種情況，請在建立帳號或進入廣場前先詢問他們。</p>
+        <p class="muted">最後審閱：2026 年 11 月 16 日。</p>
+
+        <p class="part">關於本專案</p>
+
+        <h2 id="project-zh">專案資訊</h2>
+        <dl class="card">
+          <dt>所有者</dt><dd>Reven4nt</dd>
+          <dt>電子郵件</dt><dd><a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a></dd>
+          <dt>最新消息</dt><dd><a href="https://x.com/Reven4nt" target="_blank" rel="noopener">x.com/Reven4nt</a></dd>
+          <dt>價格</dt><dd>免費。</dd>
+          <dt>在哪裡玩</dt><dd>只在 ro-survivors.com，在瀏覽器中或從那裡安裝成 App。</dd>
+          <dt>狀態</dt><dd>開發中，利用空閒時間維護：可能會改變、在更新中失去進度或關閉，且不產生補償的權利。</dd>
+        </dl>
+
+        <h2 id="ownership-zh">智慧財產權</h2>
+        <p>RO Survivors 是同人作品，<b>未獲 Gravity Co., Ltd.、Lee Myoung-Jin（studio DTDS）或任何 Ragnarok Online 營運商的認可</b>。圖形、地圖、模型、特效、圖示、音效與音樂來自 Ragnarok Online 客戶端，與其名稱本身及其世界一樣，屬於 © Gravity Co., Ltd. &amp; Lee Myoung-Jin (studio DTDS)；本專案不主張對其擁有任何權利。</p>
+        <p>遊戲、介面與伺服器的程式碼為本專案所有。遊戲設計、系統與文字亦同：© 2026 Reven4nt，保留所有權利。<b>未經書面許可，不得複製、修改、架設或散布本遊戲或其程式碼</b>，包括架設在其他網站，或作為獨立的伺服器或版本。唯一的官方網站是 ro-survivors.com，其他任何複製版本皆非官方，與本專案無關。Nunito、Cinzel 與 Cinzel Decorative 字型採用 SIL Open Font License。X 與 Discord 的標誌屬於其公司，只出現在其連結上。</p>
+
+        <h2 id="takedown-zh">權利人的通知</h2>
+        <p>如果你對這裡顯示的某些內容擁有權利，或代表權利人行事，請寫信到 <a href="mailto:hello@ro-survivors.com">hello@ro-survivors.com</a> 說明你的疑慮。一封普通的電子郵件就足夠了。我們會盡快、最遲在三天內移除你要求的任何內容，不論是一部分或整個遊戲。</p>
+
+        <a class="back" href="./">返回遊戲</a>
+      </article>
+    </main>
+    <script>
+      // idioma: ?lang=, si no el de las opciones del juego, si no el del navegador
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var pick = params.get('lang');
+        if (!pick) {
+          try { pick = JSON.parse(localStorage.getItem('ro-survivors:settings') || '{}').lang; } catch (e) {}
+        }
+        var nav = (navigator.language || '').toLowerCase();
+        if (!pick) pick = nav.indexOf('es') === 0 ? 'es' : nav.indexOf('zh') === 0 ? 'zh-TW' : 'en';
+        // secciones equivalentes en los dos idiomas, para los enlaces con #
+        var es = ['resumen', 'cuentas', 'comercio', 'normas', 'datos', 'plaza', 'terceros', 'derechos', 'proyecto', 'propiedad', 'retirada'];
+        var en = ['summary', 'accounts', 'trading', 'rules', 'data', 'square', 'third-parties', 'rights', 'project', 'ownership', 'takedown'];
+        var zh = en.map(function (id) { return id + '-zh'; });
+        var hash = location.hash.slice(1);
+        // un enlace en inglés (#takedown) abre la versión en inglés si no se pide otra cosa
+        if (!params.get('lang') && en.indexOf(hash) >= 0) pick = 'en';
+        if (!params.get('lang') && zh.indexOf(hash) >= 0) pick = 'zh-TW';
+        function set(l) {
+          document.documentElement.lang = l === 'en' || l === 'zh-TW' ? l : 'es';
+          document.title = l === 'en' ? 'Legal notice, rules and privacy · RO Survivors' : l === 'zh-TW' ? '法律聲明、規則與隱私 · RO Survivors' : 'Aviso legal, normas y privacidad · RO Survivors';
+          document.querySelectorAll('[data-set]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set') === document.documentElement.lang); });
+        }
+        set(pick);
+        // el ancla del otro idioma salta a su sección equivalente
+        var lang = document.documentElement.lang;
+        var ids = { es: es, en: en, 'zh-TW': zh }[lang];
+        [es, en, zh].forEach(function (list) { var i = list.indexOf(hash); if (i >= 0 && list !== ids) location.replace('#' + ids[i]); });
+        document.querySelectorAll('[data-set]').forEach(function (b) { b.onclick = function () { set(b.getAttribute('data-set')); }; });
+      })();
+    </script>
+    <!--/email_off-->
+  </body>
+</html>

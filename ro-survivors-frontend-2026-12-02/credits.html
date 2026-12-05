@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Credits · RO Survivors</title>
+    <meta name="description" content="How RO Survivors was made (with artificial intelligence), who owns Ragnarok Online and what inspired it." />
+    <link rel="canonical" href="https://ro-survivors.com/credits.html" />
+    <link rel="icon" type="image/png" href="app-icons/favicon-ro-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" />
+    <style>
+      /* misma paleta clara que el juego (style.css) */
+      :root { --blue-1: #6f8fd8; --blue-2: #3a5bb4; --blue-3: #24418e; --panel: #f6f8fd; --panel-2: #eaeff9; --line: #d3dbef; --border: #6b7ba8; --text: #24304f; --muted: #6c7896; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0; min-height: 100vh; font-family: Nunito, 'Segoe UI', Tahoma, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.6; color: var(--text);
+        background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.6), transparent 70%), linear-gradient(180deg, #b9cdf2 0%, #8fa8de 55%, #6b86c6 100%) fixed;
+        padding: 24px 16px 48px;
+      }
+      main { max-width: 820px; margin: 0 auto; background: linear-gradient(180deg, #fdfdff, var(--panel) 60%, #eef2fa); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 18px 50px rgba(36, 65, 142, 0.3); overflow: hidden; }
+      header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 20px; color: #fff; background: linear-gradient(180deg, #97b1e6 0%, #7d9ad6 45%, #5f7fc0 55%, #3a559a 100%); }
+      header h1 { margin: 0; flex: 1; font-size: 20px; font-weight: 900; text-shadow: 0 1px 0 #2f4a8a; }
+      .lang { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); }
+      .lang button { border: 0; background: none; font: inherit; font-weight: 900; font-size: 13px; color: var(--muted); padding: 3px 10px; border-radius: 999px; cursor: pointer; }
+      .lang button.active { background: var(--blue-2); color: #fff; }
+      article { padding: 6px 24px 24px; }
+      .lead { margin: 18px 0 4px; font-size: 16px; }
+      /* resumen: tarjetas de una línea */
+      .summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin: 14px 0 6px; padding: 0; list-style: none; }
+      .summary li { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 14px; line-height: 1.4; }
+      .summary b { display: block; color: var(--blue-3); }
+      .part { margin: 30px 0 0; padding-top: 10px; border-top: 2px solid var(--line); font-size: 13px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+      h2 { margin: 18px 0 8px; font-size: 18px; font-weight: 900; color: var(--blue-3); scroll-margin-top: 12px; }
+      h3 { margin: 14px 0 4px; font-size: 15px; font-weight: 900; color: var(--blue-2); }
+      p, ul, dl { margin: 6px 0; }
+      ul { padding-left: 20px; }
+      li { margin: 3px 0; }
+      dl.card { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; padding: 12px 14px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
+      dl.card dt { font-weight: 900; color: var(--blue-3); }
+      dl.card dd { margin: 0; }
+      b { font-weight: 800; }
+      a { color: var(--blue-2); font-weight: 800; }
+      .box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+      .muted { color: var(--muted); font-size: 13px; }
+      .back { display: inline-block; margin-top: 22px; padding: 10px 18px; border-radius: 12px; color: #fff; text-decoration: none; background: linear-gradient(180deg, #8eaaf0, var(--blue-2)); box-shadow: 0 3px 0 #2f4a8a; }
+      [data-lang] { display: none; }
+      html[lang='es'] [data-lang='es'], html[lang='en'] [data-lang='en'], html[lang='zh-TW'] [data-lang='zh-TW'] { display: block; }
+      @media (max-width: 560px) { article { padding: 4px 16px 20px; } dl.card { grid-template-columns: 1fr; gap: 2px; } dl.card dd { margin-bottom: 8px; } }
+    </style>
+  </head>
+  <body>
+    <!-- Cloudflare no cifra los correos de la página (su script no corre en la ventana del aviso legal del juego) -->
+    <!--email_off-->
+    <main>
+      <header>
+        <h1><span data-lang="es">Créditos</span><span data-lang="en">Credits</span><span data-lang="zh-TW">製作名單</span></h1>
+        <div class="lang"><button data-set="es">ES</button><button data-set="en">EN</button><button data-set="zh-TW">中文</button></div>
+      </header>
+
+      <!-- ===================== ESPAÑOL ===================== -->
+      <article data-lang="es">
+        <h2 id="ia">Hecho con inteligencia artificial</h2>
+        <p>El código, buena parte de los textos y las herramientas de RO Survivors se han escrito con <b>Claude</b> (Anthropic), siguiendo las ideas y el diseño de Reven4nt. Los gráficos, sonidos y música son los del cliente de Ragnarok Online.</p>
+
+        <h2 id="ragnarok">Ragnarok Online</h2>
+        <p><b>© Gravity Co., Ltd. &amp; Lee Myoung-Jin (studio DTDS)</b>, con música de <b>SoundTeMP</b>. RO Survivors no está afiliado ni respaldado por ellos.</p>
+
+        <h2 id="inspiracion">Inspiración</h2>
+        <p><b>Vampire Survivors</b>, y otros proyectos fan como Pokebonk, Pokémon Survivors y Azeroth Survivors.</p>
+
+        <h2 id="comunidad">Comunidad</h2>
+        <p><b>rAthena</b> (lectura de los GRF y datos de monstruos, drops y pets) y <b>roBrowser</b> (efectos del cliente). Algunos tintes de ropa parten del paquete <a href="https://rathena.org/board/files/file/2701-553251-old-dyes-palettes-working-all-classes/" target="_blank" rel="noopener">553/251 Old Dyes Palettes</a>, compartido por Camila en rAthena (el autor original del paquete es desconocido).</p>
+
+        <h2 id="tecnologia">Tecnología</h2>
+        <p>PixiJS, Three.js, Vite, TypeScript y Node.js. Tipografías Nunito, Cinzel y Cinzel Decorative (SIL Open Font License).</p>
+
+        <h2 id="gracias">Gracias</h2>
+        <p>A la comunidad de Ragnarok Online y a quien juega y avisa de los fallos.</p>
+
+        <a class="back" href="./">Volver al juego</a>
+      </article>
+
+      <!-- ===================== ENGLISH ===================== -->
+      <article data-lang="en">
+        <h2 id="ai">Made with artificial intelligence</h2>
+        <p>RO Survivors' code, much of its text and its tools have been written with <b>Claude</b> (Anthropic), following Reven4nt's ideas and design. The graphics, sounds and music are those of the Ragnarok Online client.</p>
+
+        <h2 id="ragnarok-online">Ragnarok Online</h2>
+        <p><b>© Gravity Co., Ltd. &amp; Lee Myoung-Jin (studio DTDS)</b>, with music by <b>SoundTeMP</b>. RO Survivors is not affiliated with or endorsed by them.</p>
+
+        <h2 id="inspiration">Inspiration</h2>
+        <p><b>Vampire Survivors</b>, and other fan projects such as Pokebonk, Pokémon Survivors and Azeroth Survivors.</p>
+
+        <h2 id="community">Community</h2>
+        <p><b>rAthena</b> (reading the GRF files and monster, drop and pet data) and <b>roBrowser</b> (client effects). Some clothing dyes are based on the <a href="https://rathena.org/board/files/file/2701-553251-old-dyes-palettes-working-all-classes/" target="_blank" rel="noopener">553/251 Old Dyes Palettes</a> pack, shared by Camila on rAthena (the original author of the set is unknown).</p>
+
+        <h2 id="technology">Technology</h2>
+        <p>PixiJS, Three.js, Vite, TypeScript and Node.js. Nunito, Cinzel and Cinzel Decorative typefaces (SIL Open Font License).</p>
+
+        <h2 id="thanks">Thanks</h2>
+        <p>To the Ragnarok Online community and to everyone who plays and reports bugs.</p>
+
+        <a class="back" href="./">Back to the game</a>
+      </article>
+      <!-- ===================== 繁體中文 ===================== -->
+      <article data-lang="zh-TW">
+        <h2 id="ai-zh">以人工智慧製作</h2>
+        <p>RO Survivors 的程式碼、大部分文字與工具，是依照 Reven4nt 的構想與設計，由 <b>Claude</b>（Anthropic）撰寫的。圖形、音效與音樂來自 Ragnarok Online 客戶端。</p>
+
+        <h2 id="ragnarok-online-zh">Ragnarok Online</h2>
+        <p><b>© Gravity Co., Ltd. &amp; Lee Myoung-Jin (studio DTDS)</b>，音樂由 <b>SoundTeMP</b> 創作。RO Survivors 與他們沒有關聯，也未獲其認可。</p>
+
+        <h2 id="inspiration-zh">靈感來源</h2>
+        <p><b>Vampire Survivors</b>，以及其他同人專案，例如 Pokebonk、Pokémon Survivors 與 Azeroth Survivors。</p>
+
+        <h2 id="community-zh">社群</h2>
+        <p><b>rAthena</b>（讀取 GRF 檔案以及怪物、掉落物與寵物資料）與 <b>roBrowser</b>（客戶端特效）。部分服裝染料以 Camila 在 rAthena 上分享的 <a href="https://rathena.org/board/files/file/2701-553251-old-dyes-palettes-working-all-classes/" target="_blank" rel="noopener">553/251 Old Dyes Palettes</a> 套件為基礎（該套件的原作者不詳）。</p>
+
+        <h2 id="technology-zh">技術</h2>
+        <p>PixiJS、Three.js、Vite、TypeScript 與 Node.js。Nunito、Cinzel 與 Cinzel Decorative 字型（SIL Open Font License）。</p>
+
+        <h2 id="thanks-zh">感謝</h2>
+        <p>感謝 Ragnarok Online 社群，以及所有遊玩並回報錯誤的人。</p>
+
+        <a class="back" href="./">返回遊戲</a>
+      </article>
+    </main>
+    <script>
+      // idioma: ?lang=, si no el de las opciones del juego, si no el del navegador
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var pick = params.get('lang');
+        if (!pick) {
+          try { pick = JSON.parse(localStorage.getItem('ro-survivors:settings') || '{}').lang; } catch (e) {}
+        }
+        var nav = (navigator.language || '').toLowerCase();
+        if (!pick) pick = nav.indexOf('es') === 0 ? 'es' : nav.indexOf('zh') === 0 ? 'zh-TW' : 'en';
+        // secciones equivalentes en los dos idiomas, para los enlaces con #
+        var es = ['ia', 'ragnarok', 'inspiracion', 'comunidad', 'tecnologia', 'gracias'];
+        var en = ['ai', 'ragnarok-online', 'inspiration', 'community', 'technology', 'thanks'];
+        var zh = en.map(function (id) { return id + '-zh'; });
+        var hash = location.hash.slice(1);
+        // un enlace en inglés (#takedown) abre la versión en inglés si no se pide otra cosa
+        if (!params.get('lang') && en.indexOf(hash) >= 0) pick = 'en';
+        if (!params.get('lang') && zh.indexOf(hash) >= 0) pick = 'zh-TW';
+        function set(l) {
+          document.documentElement.lang = l === 'en' || l === 'zh-TW' ? l : 'es';
+          document.title = l === 'en' ? 'Credits · RO Survivors' : l === 'zh-TW' ? '製作名單 · RO Survivors' : 'Créditos · RO Survivors';
+          document.querySelectorAll('[data-set]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set') === document.documentElement.lang); });
+        }
+        set(pick);
+        // el ancla del otro idioma salta a su sección equivalente
+        var lang = document.documentElement.lang;
+        var ids = { es: es, en: en, 'zh-TW': zh }[lang];
+        [es, en, zh].forEach(function (list) { var i = list.indexOf(hash); if (i >= 0 && list !== ids) location.replace('#' + ids[i]); });
+        document.querySelectorAll('[data-set]').forEach(function (b) { b.onclick = function () { set(b.getAttribute('data-set')); }; });
+      })();
+    </script>
+    <!--/email_off-->
+  </body>
+</html>

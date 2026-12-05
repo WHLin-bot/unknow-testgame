@@ -1,0 +1,31 @@
+{
+  "name": "goblin_pit",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 160,
+    "h": 160
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 160,
+    "h": 160
+  },
+  "width": 80,
+  "height": 80,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "warps": [],
+  "start": [
+    80,
+    80
+  ]
+}

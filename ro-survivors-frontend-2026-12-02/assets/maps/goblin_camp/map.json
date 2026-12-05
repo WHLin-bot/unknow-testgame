@@ -1,0 +1,31 @@
+{
+  "name": "goblin_camp",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 272,
+    "h": 272
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 272,
+    "h": 272
+  },
+  "width": 136,
+  "height": 136,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "warps": [],
+  "start": [
+    136,
+    136
+  ]
+}

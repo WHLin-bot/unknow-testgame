@@ -1,0 +1,40 @@
+{
+  "name": "gef_fild08",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 380,
+    "h": 380
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 380,
+    "h": 380
+  },
+  "width": 190,
+  "height": 190,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "textures": [
+    "BACKSIDE.BMP",
+    "필드바닥\\게펜필드-04.bmp",
+    "필드바닥\\게펜언덕-08.bmp",
+    "필드바닥\\게펜필드-03.bmp",
+    "필드바닥\\게펜필드-05.bmp",
+    "필드바닥\\게펜언덕-10.bmp",
+    "필드바닥\\게펜필드-06.bmp",
+    "필드바닥\\게펜언덕-09.bmp",
+    "필드바닥\\게펜필드-07.bmp",
+    "필드바닥\\게펜필드-00.bmp",
+    "필드바닥\\게펜언덕-13.bmp",
+    "필드바닥\\게펜언덕-12.bmp"
+  ]
+}
