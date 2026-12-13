@@ -1428,13 +1428,15 @@ class AiPartyCoop{
     const mate={mid:spec.mid,name:spec.name,spec,charData,isPreset:!spec.char,stageTier,aiMode,behavior,classDef:cd,wtype,equip,basicId,p:null,hp:100,mhp:100,down:!1,rv:0,label:el,row,portrait:null,weapons:[],mods:{},skillTalents:{},dmgLog:new Map,dmgSince:new Map,buffs:new Map,stats:null,proxy:null,failed:new Set,hurtCd:0,syncLv:-1,ranged:AI_RANGED_JOBS.has(cd.id)||AI_RANGED_JOBS.has(baseJob)||wtype==="활"||wtype==="권총"||wtype==="라이플"||wtype==="샷건"||wtype==="수리검"||wtype==="악기"||wtype==="채찍"};
     mate.proxy=this.makeProxy(mate),this.syncStats(mate),mate.hp=mate.mhp,mate.weapons=this.buildWeapons(mate),this.mates.push(mate);
     const sprId=spec.promotion??spec.job,loadKey=cd.mount==="peco"?`${sprId}_peco`:sprId;
-    Ta(loadKey,spec.look,equip).then(sheets=>{
+    const visEquip=mate.isPreset?{...equip,headMid:void 0,headLow:void 0}:equip;
+    const _spawnVis=()=>{if(this.destroyed)return;Ta(loadKey,spec.look,visEquip).then(sheets=>{
       if(this.destroyed||!sheets)return;
       const p=new fc(cd,sheets),ang=(mate.mid===1?-.7:.7)*Math.PI,ox=g.player.x+Math.cos(ang)*72,oy=g.player.y+Math.sin(ang)*52;
       [p.x,p.y]=g.walk?g.walk.nearestWalkable(ox,oy):[ox,oy],mate.p=p,g.entityLayer.addChild(p.view),row.hidden=!1;
       try{jC(row.querySelector("canvas"),sheets),mate.portrait=sheets}catch{}
       g.fxRoom(!0)&&g.addFx(ze("fx_smoke",p.x,p.y,{add:!1,scale:.8}))
-    }).catch(()=>{})
+    }).catch(()=>{})};
+    setTimeout(_spawnVis,Math.max(0,(mate.mid-1)*280+140))
   }
   syncStats(mate){
     const lv=Math.max(1,this.game.level);if(mate.syncLv===lv)return;mate.syncLv=lv;
