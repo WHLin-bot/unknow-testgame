@@ -106,12 +106,23 @@
   function loadFirebase() {
     if (fb) return Promise.resolve(fb);
     if (fbLoading) return fbLoading;
-    var base = "https://www.gstatic.com/firebasejs/10.14.1/";
-    fbLoading = Promise.all([
-      import(base + "firebase-app.js"),
-      import(base + "firebase-auth.js"),
-      import(base + "firebase-firestore.js")
-    ]).then(function (mods) {
+    var bases = [
+      "https://www.gstatic.com/firebasejs/10.14.1/",
+      "https://cdn.jsdelivr.net/npm/firebase@10.14.1/",
+      "https://unpkg.com/firebase@10.14.1/"
+    ];
+    function tryBase(i) {
+      var base = bases[i];
+      return Promise.all([
+        import(base + "firebase-app.js"),
+        import(base + "firebase-auth.js"),
+        import(base + "firebase-firestore.js")
+      ]).catch(function (e) {
+        if (i + 1 < bases.length) return tryBase(i + 1);
+        throw e;
+      });
+    }
+    fbLoading = tryBase(0).then(function (mods) {
       var app = mods[0].initializeApp(FIREBASE_CONFIG);
       fb = { auth: mods[1].getAuth(app), db: mods[2].getFirestore(app), A: mods[1], F: mods[2] };
       fb.A.onAuthStateChanged(fb.auth, function (user) {
