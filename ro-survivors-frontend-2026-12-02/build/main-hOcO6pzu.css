@@ -8,3 +8,10 @@
 .special-dungeons-window .sd-claimed{display:block;margin-top:2px;color:var(--ro-blue-2);font-weight:700}
 .special-dungeons-window .diff-bank{justify-content:flex-start;margin-top:0}
 .special-dungeons-window .diff-note{display:block;margin-top:6px}
+
+.special-dungeons-window .stg-card{transition:transform .12s,box-shadow .12s}
+.special-dungeons-window .sd-rules-pretty li{margin:5px 0;padding:4px 8px;background:rgba(255,255,255,.55);border-radius:6px;border-left:3px solid #6b8ee6;list-style:none}
+.special-dungeons-window .sd-rules-pretty{padding-left:0}
+.training-bar{position:fixed;right:12px;top:206px;width:160px;z-index:25;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:7px 8px;border-radius:10px;background:rgba(24,33,62,.88);border:1px solid rgba(155,186,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);backdrop-filter:blur(4px);pointer-events:auto}
+.training-bar .tb-readout{color:#ffe694;font-weight:800;font-size:11px;line-height:1.35;text-align:center;text-shadow:0 1px 2px #000}
+.training-bar .ro-btn.small{padding:4px 8px;font-size:12px;border-radius:8px;width:100%}
