@@ -3991,7 +3991,13 @@ La primera beta pública: un survivors en el mundo de Ragnarok Online que se jue
 
 English version of CHANGELOG.md, shown in the game ("News" button, one tab per release) when it is set to English.
 Same sections as the Spanish file: «Unreleased» is the draft for the next block and players don't see it; when the
-block goes live it is renamed to its version and date (\`## v2.0 «Set Expedition» — Dec 19, 2026
+block goes live it is renamed to its version and date (\`## v2.0.1 «UI Cleanup» — Dec 19, 2026
+
+### Interface
+- [Improvement] **Compact Cloud Button**: Removed username text from the lobby \`☁\` button to keep the top action bar concise (username remains visible in tooltip & modal).
+- [Change] **Friends Button Hidden**: Temporarily hid the lobby Friends button to reduce top-bar clutter.
+
+## v2.0 «Set Expedition» — Dec 19, 2026
 
 ### Gear Sets, Difficulty Presets & Loot
 - [New] **16 Chapter Gear Sets (80 items)**: Added full gear set bonuses (2/3/4/5 pcs), tooltips, character stats summary, and Stage Select loot previews across Chapters 1–4.
@@ -5298,6 +5304,12 @@ The first public beta: a survivors game in the world of Ragnarok Online that you
 CHANGELOG.md 的繁體中文版（zh-TW），遊戲設定為繁體中文時會顯示在遊戲中（「最新消息」按鈕，每次發布一個分頁）。
 與西班牙文、英文檔案的段落相同：「未發布」是下一個區塊的草稿，玩家看不到；區塊上線時改名為版本與日期
 （\`## Beta 0.2 — 2026 年 11 月 20 日\`）。每個項目以標籤開頭：\`[新增]\`、\`[調整]\`、\`[改善]\` 或 \`[修正]\`（顯示為彩色標籤）。
+
+## v2.0.1 «介面精簡更新» — 2026 年 12 月 19 日
+
+### 介面優化
+- [改善] **精簡大廳「雲端」同步按鈕**：右上角「☁ 雲端」按鈕不再顯示帳號名稱，縮短按鈕列寬度（滑鼠懸停或點開視窗仍可查看登入帳號與同步狀態）。
+- [調整] **暫時關閉「好友」按鈕**：先隱藏大廳上方列的「好友」按鈕，讓功能列更精簡不擁擠。
 
 ## v2.0 «套裝遠征版» — 2026 年 12 月 19 日
 

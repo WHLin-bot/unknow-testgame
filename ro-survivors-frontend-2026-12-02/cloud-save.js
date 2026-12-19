@@ -626,7 +626,10 @@
     if (el.lobbyBtn) {
       el.lobbyBtn.textContent = conflict
         ? "☁ 衝突 ⚠"
-        : (syncing ? "☁ 同步中…" : (currentUser ? ("☁ " + currentUsername) : "☁ 雲端"));
+        : (syncing ? "☁ 同步中…" : "☁ 雲端");
+      el.lobbyBtn.title = currentUser
+        ? ("雲端存檔（" + currentUsername + "）：" + statusText)
+        : "雲端存檔與跨裝置同步";
       el.lobbyBtn.style.color = conflict ? "#b83a1d" : "";
     }
     syncSplashDomState();

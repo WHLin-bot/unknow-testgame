@@ -50,3 +50,5 @@
 .diff-presets{margin:4px 0 8px}
 .diff-presets>span{display:block;font-size:12px;margin-bottom:4px;color:#24418e;font-weight:800}
 .diff-presets .seg{display:flex;flex-wrap:wrap;gap:4px}
+
+#lobby-friends{display:none!important}
